@@ -471,13 +471,7 @@ class MainActivity : Activity() {
                 dropBad = 0
                 if (decoderMode == "auto" && !autoFfFull && decoderName.contains("ffmpeg", ignoreCase = true)) ui.post { restartWithFfmpeg() }
             }
-            // Smooth-playback watchdog (like MX Player's HW -> HW+ -> SW ladder): if the phone decoder keeps dropping frames,
-            // move the video to the multi-core FFmpeg decoder at the same position. Only once per video, only in Auto.
-            override fun onDroppedVideoFrames(eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, droppedFrames: Int, elapsedMs: Long) {
-                if (decoderMode != "auto" || autoFfFull || videoDecName.contains("ffmpeg", ignoreCase = true)) return
-                dropBad = if (droppedFrames >= 12) dropBad + 1 else 0
-                if (dropBad >= 3) { dropBad = 0; ui.post { restartWithFfmpeg() } }
-            }
+            // (No drop-based switch to the software decoder: dropped frames are usually the screen/compositing, not the decoder, and FFmpeg is much slower than a working phone decoder.)
         })
         p.setSeekParameters(androidx.media3.exoplayer.SeekParameters.CLOSEST_SYNC)   // jump to the nearest keyframe: instant, even with software decoding
         p.trackSelectionParameters = p.trackSelectionParameters.buildUpon().setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true).build()   // subtitles only when the page asks

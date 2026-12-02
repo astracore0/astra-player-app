@@ -455,3 +455,7 @@ html.saver .ps-scrim, html.saver .modal-backdrop { backdrop-filter: none !import
 
 /* Phoenix Media: orange is the default theme; blue stays available in Settings > Theme colour */
 html[data-accent="blue"] { --accent: #4d8dff; --accent-press: #3a76e6; --accent-soft: rgba(77,141,255,.16); --accent-text: #7fb0ff; }
+
+/* Phoenix Media (app): no live blur over the video. Blurring a playing 60 fps picture every frame is very heavy on weak GPUs and made frames drop. */
+html.astra-native *, html.astra-native *::before, html.astra-native *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html.astra-native .ps-sheet, html.astra-native .settings-modal { background-color: rgba(8, 12, 20, .78) !important; }

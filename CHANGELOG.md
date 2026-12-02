@@ -4,6 +4,12 @@ Every version and what is new in it. Newest first.
 
 **Version names:** `2.10.38` is a stable release. `2.10.38-beta.1`, `2.10.38-alpha.1` and `2.10.38-experiment.1` are early builds. They are published on GitHub as pre-releases and the app only offers them if you pick that channel in Settings > App info > Updates.
 
+## 2.25.5 (app)
+- Fixed a cause of very low frame rate (about 7 fps) on 60 fps videos: when some frames dropped, the app switched the video to the slower software decoder by itself. It now keeps using the phone's own decoder and only uses the software decoder when the phone cannot decode the video at all.
+
+## 2.25.4 (app)
+- Fewer dropped frames while a menu or panel is open over the video: the live blur behind panels (very heavy on weak phones at 60 fps) is switched off in the app. Panels stay see-through and slightly darker so text is easy to read.
+
 ## 2.25.3 (app)
 - Smoother video: the picture now goes straight to the screen (like MX Player), which is lighter on weak phones, especially for 60 fps videos. It switches to the slower picture path only while a colour filter or pinch zoom is in use.
 - Fallback for every kind of video: if the phone cannot decode a video, Phoenix Media automatically tries the built-in FFmpeg decoder, and then the phone decoders only, instead of stopping with an error.
