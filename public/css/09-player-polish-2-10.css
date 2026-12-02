@@ -1,0 +1,286 @@
+/* Center Previous / Play-Pause / Next */
+.center-overlay { top: 50%; left: 0; right: 0; transform: translateY(-50%); display: flex; justify-content: center; align-items: center; gap: 34px; z-index: 26; }
+.center-btn { pointer-events: auto; width: 54px; height: 54px; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); background: rgba(10,16,30,.45); color: #fff; display: flex; align-items: center; justify-content: center; padding: 0; backdrop-filter: blur(4px); }
+.center-btn.big { width: 70px; height: 70px; }
+.center-btn:active { transform: scale(.92); }
+#cPlayBtn .ic-pause { display: none; }
+#cPlayBtn.playing .ic-play { display: none; }
+#cPlayBtn.playing .ic-pause { display: inline; }
+.center-overlay.hidden * { pointer-events: none !important; }
+.player-wrapper.no-video .center-overlay { display: none !important; }
+
+/* App: make sure the settings tabs, episode list and chapters scroll with a finger, also in fullscreen */
+html.astra-native .tab-body, html.astra-native .episodes-drawer-content, html.astra-native .chapters-list, html.astra-native .sub-page-body { touch-action: pan-y; -webkit-overflow-scrolling: touch; overflow-y: auto; }
+html.astra-native .settings-modal, html.astra-native .player-episodes-drawer, html.astra-native .chapters-panel { touch-action: pan-y; }
+
+/* App name card */
+.appname-card { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+.appname-card h5 { margin: 0; font-size: 1rem; }
+.appname-card p { margin: 0; font-size: .82rem; color: #8b97b3; line-height: 1.35; }
+.appname-row { display: flex; gap: 8px; }
+.appname-row input { flex: 1 1 auto; min-width: 0; }
+/* Player fullscreen: the page behind must not scroll (that pushed the picture up and left a black half) */
+html.player-locked, html.player-locked body { overflow: hidden !important; overscroll-behavior: none; }
+
+/* ===== Player polish (2.10.11) ===== */
+/* one play button only: the old big play circle is replaced by the centre Previous / Play / Next row */
+#manualCenterPlay { display: none !important; }
+.center-overlay { gap: 110px; }
+.center-btn { background: rgba(8, 12, 22, .28); border-color: rgba(255, 255, 255, .16); backdrop-filter: none; }
+
+/* seek bar: a little higher, and it stays thin while it is touched */
+.bottom-overlay { padding-bottom: 26px !important; }
+.custom-track-wrapper, .timeline-box:hover .custom-track-wrapper, .timeline-box:active .custom-track-wrapper { height: 3px !important; }
+.timeline-box:active .track-played::after, .timeline-box:hover .track-played::after { width: 11px !important; height: 11px !important; margin-top: -5.5px !important; right: -5.5px !important; transform: none !important; }
+
+/* transparent / dimmer controls */
+.top-overlay { background: linear-gradient(180deg, rgba(0, 0, 0, .42), transparent) !important; }
+.bottom-overlay { background: linear-gradient(0deg, rgba(0, 0, 0, .5), transparent) !important; }
+.player-wrapper .icon-btn, .player-wrapper .pill-btn, .player-wrapper .top-hud-btn, .player-wrapper .top-stat-badge,
+.player-wrapper .top-title-pill, .player-wrapper .top-folder-path, .player-wrapper .paused-stat-pill,
+.player-wrapper .res-badge, .player-wrapper .chapter-label.chapter-pill-trigger, .player-wrapper .undo-seek-btn {
+  background: rgba(8, 12, 22, .30) !important; border-color: rgba(255, 255, 255, .13) !important; backdrop-filter: none !important;
+}
+.player-wrapper .pill-btn.highlight { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important; }
+
+/* settings sheet: always room to scroll to the last option */
+.tab-body { padding-bottom: 28px !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch; }
+
+
+/* ===== v2.10.12: settings sections, header, top-left title, app look ===== */
+#view-settings.active { display: flex !important; flex-direction: column; gap: 12px; max-width: 760px; margin: 0 auto; width: 100%; }
+#view-settings .settings-card { display: none; grid-column: auto !important; }
+#view-settings[data-sec="general"] .settings-card[data-sec="general"],
+#view-settings[data-sec="player"] .settings-card[data-sec="player"],
+#view-settings[data-sec="custom"] .settings-card[data-sec="custom"],
+#view-settings[data-sec="storage"] .settings-card[data-sec="storage"],
+#view-settings[data-sec="ai"] .settings-card[data-sec="ai"],
+#view-settings[data-sec="system"] .settings-card[data-sec="system"] { display: flex; }
+.set-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 6px; position: sticky; top: 0; background: var(--bg, #070b14); z-index: 5; scrollbar-width: none; }
+.set-tabs::-webkit-scrollbar { display: none; }
+.set-tabs button { flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted, #94a3b8); border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 0.85rem; }
+.set-tabs button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ui-size-ctl { display: flex; align-items: center; gap: 10px; }
+.ui-size-ctl b { min-width: 48px; text-align: center; color: var(--accent-text, #ffb27a); font-size: 1.05rem; }
+.ui-size-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 8px; }
+.ui-size-chips button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* header: gear turns into a close button on the settings page; the name opens the home page */
+.logo-box.logo-home { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#headerSettingsBtn .hs-close { display: none; }
+body.on-settings #headerSettingsBtn .hs-gear { display: none; }
+body.on-settings #headerSettingsBtn .hs-close { display: inline-flex; }
+body.on-settings #headerSettingsBtn { background: var(--accent); border-color: var(--accent); }
+
+/* top-left title: BIG TITLE + blue episode, then length / size / type */
+.top-title-group { gap: 3px !important; }
+.top-title-group .tt-main { font-size: 1.12rem !important; font-weight: 800 !important; color: #fff !important; line-height: 1.2 !important; margin: 0 !important; text-shadow: 0 1px 8px rgba(0,0,0,.85); }
+.top-title-group .tt-ep { color: var(--accent-text, #ffb27a); font-weight: 800; white-space: nowrap; }
+.top-title-group .tt-sub { font-size: 0.78rem; font-weight: 600; color: #cbd5e1; text-shadow: 0 1px 6px rgba(0,0,0,.85); font-variant-numeric: tabular-nums; }
+.top-title-group .tt-sub:empty { display: none; }
+.tt-legacy { display: none !important; }
+.player-wrapper.vid-paused .top-title-group { visibility: hidden; }
+
+/* customize toggles */
+html.ui-no-nav #rwBtn, html.ui-no-nav #ffBtn { display: none !important; }
+html.ui-no-chapter #skipChapterBtn { display: none !important; }
+html.ui-no-cast #tvCastBtn { display: none !important; }
+html.ui-no-lock #lockBtn { display: none !important; }
+html.ui-no-quality #qualityReadout { display: none !important; }
+
+/* app look: no text selection, no grey tap flash, bottom tab bar */
+html.astra-native, html.astra-native body { -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+html.astra-native body { -webkit-user-select: none; user-select: none; }
+html.astra-native input, html.astra-native textarea { -webkit-user-select: text; user-select: text; }
+html.astra-native button:active, html.astra-native .drawer-item:active { transform: scale(.97); }
+.app-tabbar { display: none; }
+html.astra-native .app-tabbar {
+  display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+  padding: 6px 8px calc(6px + var(--safe-b, env(safe-area-inset-bottom, 0px)));
+  background: rgba(10, 15, 28, .94); border-top: 1px solid var(--line);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.app-tabbar button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; border: 0; background: none; color: #8091b0; font-size: .68rem; font-weight: 700; border-radius: 12px; }
+.app-tabbar button.active { color: var(--accent-text, #ffb27a); }
+.app-tabbar button.active svg { filter: drop-shadow(0 0 6px rgba(96,165,250,.55)); }
+html.astra-native .page-view { padding-bottom: 92px; }
+html.astra-native.player-locked .app-tabbar, html.astra-native .player-wrapper.fake-fs ~ .app-tabbar, body.fake-fs-on .app-tabbar { display: none !important; }
+html.astra-native .site-header { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+html.astra-native .settings-card, html.astra-native .task-card { border-radius: 18px; }
+
+
+/* ===== v2.10.13: seek bar, controls, button feel ===== */
+.timeline-slider { pointer-events: none !important; }
+.seek-hit { position: absolute; left: -6px; right: -6px; top: -20px; height: 44px; z-index: 7; touch-action: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.timeline-box.scrubbing .custom-track-wrapper { height: 6px !important; }
+.timeline-box.scrubbing .track-played::after { width: 16px !important; height: 16px !important; margin-top: -8px !important; right: -8px !important; transform: none !important; }
+.track-played { transition: none !important; }
+
+/* buttons: same quick press on every button, no sticky "hover" after a touch, no focus box after a tap */
+.icon-btn, .pill-btn, .action-btn, .center-btn, .app-tabbar button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.icon-btn:focus, .pill-btn:focus, .action-btn:focus { outline: none; }
+.icon-btn:focus-visible, .pill-btn:focus-visible, .action-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.icon-btn:active, .pill-btn:active, .action-btn:active { transform: scale(0.92) !important; transition-duration: .08s; }
+@media (hover: none) {
+  .icon-btn:hover { background: var(--surface-2); border-color: var(--line); }
+  .pill-btn:hover { background: var(--surface-2); border-color: var(--line); }
+  .pill-btn.highlight:hover { background: var(--accent); border-color: var(--accent); }
+  .icon-btn:active { background: var(--accent-soft) !important; border-color: var(--accent) !important; }
+}
+#rwBtn svg, #ffBtn svg { transition: transform .12s ease; transform: none; }
+#rwBtn:active svg { transform: translateX(-3px); }
+#ffBtn:active svg { transform: translateX(3px); }
+#playBtn.playing { border-color: var(--line); }
+#playBtn.anim { animation: none; }
+#playIconSvg .ic-pause { transform: scale(.5); }
+#playBtn.playing #playIconSvg .ic-play { transform: scale(.5); }
+#playBtn.playing #playIconSvg .ic-pause { transform: scale(1); }
+
+/* v2.10.13: floating resume button, app-only rows */
+.app-only { display: none !important; }
+html.astra-native .app-only { display: flex !important; }
+.float-resume { position: fixed; right: 18px; bottom: 18px; z-index: 880; width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(0,0,0,.45); -webkit-tap-highlight-color: transparent; transition: transform .12s ease; }
+.float-resume[hidden] { display: none !important; }
+.float-resume:active { transform: scale(.9); }
+html.astra-native .float-resume { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+
+/* model + storage rows */
+.model-row .pill-btn, .loc-row .loc-size { flex: none; }
+.model-row .pill-btn.danger { color: #f87171; border-color: rgba(248,113,113,.4); }
+.model-bar { height: 5px; margin-top: 8px; border-radius: 3px; background: rgba(148,163,184,.2); overflow: hidden; }
+.model-bar i { display: block; height: 100%; background: var(--accent); transition: width .4s ease; }
+.loc-path { word-break: break-all; font-size: .72rem; opacity: .75; }
+.loc-size { font-weight: 700; color: var(--accent-text, #ffb27a); font-size: .85rem; }
+.dl-name { word-break: break-all; font-size: .88rem; }
+.loc-row .pill-btn.danger, .dl-head .pill-btn.danger { color: #f87171; border-color: rgba(248,113,113,.4); flex: none; }
+
+
+/* ===== v2.10.15: settings home, subtitles page, Task Manager, system bars ===== */
+.set-tabs, .side-drawer, .menu-overlay { display: none !important; }
+#view-settings .settings-card { display: none; }
+#view-settings[data-sec="general"] .settings-card[data-sec="general"],
+#view-settings[data-sec="player"] .settings-card[data-sec="player"],
+#view-settings[data-sec="custom"] .settings-card[data-sec="custom"],
+#view-settings[data-sec="storage"] .settings-card[data-sec="storage"],
+#view-settings[data-sec="subs"] .settings-card[data-sec="subs"] { display: flex; }
+.set-home { display: none; flex-direction: column; gap: 10px; }
+#view-settings[data-sec="home"] .set-home { display: flex; }
+.set-bar { display: none; align-items: center; gap: 10px; padding: 2px 0 4px; position: sticky; top: 0; z-index: 5; background: var(--bg, #090c12); }
+#view-settings:not([data-sec="home"]) .set-bar { display: flex; }
+.set-bar h3 { margin: 0; font-size: 1.15rem; }
+.set-back { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; }
+.set-back:active { background: var(--accent-soft); }
+.set-row { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--text); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.set-row:active { background: var(--surface-2); border-color: var(--accent); }
+.set-ic { flex: none; width: 42px; height: 42px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent-text, #ffb27a); }
+.set-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.set-tx b { font-size: 1rem; font-weight: 700; }
+.set-tx small { color: var(--muted); font-size: .76rem; line-height: 1.3; }
+.set-chev { flex: none; color: var(--muted); }
+
+.sub-card { flex-direction: column; gap: 10px; padding: 16px 14px; }
+.sub-h { margin: 0; font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sub-info { margin: 0; color: var(--muted); font-size: .76rem; line-height: 1.45; }
+.sub-row { display: flex; align-items: center; gap: 10px; }
+.sub-row .cs { flex: 1; max-width: none; min-width: 0; }
+.sub-act { display: inline-flex; align-items: center; gap: 6px; flex: none; white-space: nowrap; }
+.sub-note { margin: 0; font-size: .76rem; color: var(--muted); min-height: 1em; }
+.sub-note.good { color: #5fe0b0; } .sub-note.bad { color: #ff7b7b; } .sub-note.warn { color: #fbbf24; }
+.sub-card .oa-body { padding: 4px 0 0; gap: 12px; }
+.oa-act { justify-content: space-between; }
+.oa-f > .cs { width: 100%; max-width: none; }
+.oa-f > span { font-weight: 700; font-size: .72rem; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+.cs-ok { color: #5fe0b0; vertical-align: -2px; margin-left: 4px; flex: none; }
+#oaShow .eye-off { display: none; } #oaShow.on .eye-off { display: inline-flex; } #oaShow.on .eye-on { display: none; }
+#onlineAiCard { border-top: 1px solid var(--line); }
+.sub-card .model-bar { height: 5px; border-radius: 5px; background: var(--surface-3); overflow: hidden; }
+.sub-card .model-bar i { display: block; height: 100%; background: var(--accent); transition: width .4s; }
+
+/* Task Manager */
+#view-tasks.active { display: flex; flex-direction: column; gap: 12px; max-width: 760px; margin: 0 auto; width: 100%; }
+.tm-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tm-head h2 { margin: 0; font-size: 1.4rem; } .tm-head p { margin: 2px 0 0; color: var(--muted); font-size: .8rem; }
+.tm-acts { display: flex; gap: 8px; }
+.tm-ic { width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text-2); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; -webkit-tap-highlight-color: transparent; }
+.tm-ic:disabled { opacity: .35; }
+.tm-ic.danger { color: #f87171; border-color: rgba(248,113,113,.35); }
+.tm-ic.hl { color: #fff; background: var(--accent); border-color: var(--accent); }
+.tm-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.tm-tiles button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 2px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; font: inherit; }
+.tm-tiles b { font-size: 1.25rem; color: var(--text); font-variant-numeric: tabular-nums; }
+.tm-tiles span { font-size: .66rem; font-weight: 700; letter-spacing: .3px; }
+.tm-tiles button.active { border-color: var(--accent); background: var(--accent-soft); }
+.tm-sec { margin: 6px 2px -2px; font-size: .7rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.tcard { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+.tcard.st-failed { border-color: rgba(255,93,93,.35); }
+.tc-ring { --p: 0; flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--surface-3) 0); position: relative; }
+.tc-ring::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--surface); }
+.tc-ring span { position: relative; font-size: .68rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.tc-ico { flex: none; width: 46px; height: 46px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--surface-2); color: var(--muted); }
+.st-completed .tc-ico { background: rgba(95,224,176,.14); color: #5fe0b0; }
+.st-failed .tc-ico { background: rgba(255,93,93,.14); color: #ff7b7b; }
+.tc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.tc-title { font-weight: 700; font-size: .92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tc-sub { font-size: .72rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tc-sub b { color: var(--text-2); }
+.st-active .tc-sub b { color: var(--accent-text, #ffb27a); } .st-failed .tc-sub b { color: #ff7b7b; } .st-completed .tc-sub b { color: #5fe0b0; }
+.tc-bar { height: 4px; border-radius: 4px; background: var(--surface-3); overflow: hidden; }
+.tc-bar i { display: block; height: 100%; background: var(--accent); transition: width .5s; }
+.tc-live { font-size: .72rem; color: var(--text-2); font-style: italic; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tc-live.bad { color: #ff9a9a; font-style: normal; white-space: normal; }
+.tc-btns { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.tm-empty { text-align: center; color: var(--muted); padding: 48px 20px; } .tm-empty p { font-size: .85rem; line-height: 1.5; margin: 12px 0 0; }
+
+/* tab bar: the app itself keeps clear of the system bars now, so no extra gesture padding */
+html.astra-native .app-tabbar { padding-bottom: 6px !important; }
+.app-tabbar button { position: relative; }
+.app-tabbar .task-badge { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: #fff; font-size: .62rem; line-height: 16px; text-align: center; max-width: none; overflow: visible; }
+.app-tabbar .task-badge[hidden] { display: none; }
+.cs-menu { max-width: calc(100vw - 16px); }
+.tip-bubble { max-width: calc(100vw - 16px) !important; }
+
+/* the app pads itself clear of the system bars, so the page adds no extra top / bottom gap (fullscreen keeps the real insets) */
+html.astra-native:not(.player-locked) { --safe-t: 0px; --safe-b: 0px; --safe-l: 0px; --safe-r: 0px; }
+
+/* ===== v2.10.17: Task Manager top bar, themes, slider bubble ===== */
+.tm-top { display: flex; align-items: center; gap: 12px; }
+.tm-top .cs, .tm-top select { flex: 1; max-width: none; min-width: 0; }
+.tm-count { flex: none; font-size: .78rem; font-weight: 800; letter-spacing: .8px; color: var(--muted); }
+.tm-count b { color: var(--text); font-size: 1rem; margin-left: 4px; }
+.tm-bar { display: flex; gap: 10px; justify-content: flex-start; }
+.tm-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: inherit; font-weight: 700; font-size: .85rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tm-btn:disabled { opacity: .35; }
+.tm-btn.stop { color: #ff7b7b; border-color: rgba(255,93,93,.45); background: rgba(255,93,93,.1); }
+.tm-btn.stop svg { color: #ff5d5d; }
+.swatches { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.setting-item.col { flex-direction: column; align-items: stretch; }
+.swatch { display: flex; flex-direction: column; align-items: center; gap: 5px; background: none; border: 0; color: var(--muted); font: inherit; font-size: .66rem; cursor: pointer; }
+.swatch i { width: 40px; height: 40px; border-radius: 50%; background: var(--c); border: 3px solid transparent; box-shadow: 0 0 0 1px var(--line); transition: transform .12s; }
+.swatch.on i { border-color: var(--bg); box-shadow: 0 0 0 3px var(--c); transform: scale(1.05); }
+.swatch.on { color: var(--text); font-weight: 700; }
+html[data-accent="red"] { --accent: #ff4d5e; --accent-press: #e03a4b; --accent-soft: rgba(255,77,94,.16); --accent-text: #ff8a95; }
+html[data-accent="orange"] { --accent: #ff8a3d; --accent-press: #e6762c; --accent-soft: rgba(255,138,61,.16); --accent-text: #ffb27a; }
+html[data-accent="yellow"] { --accent: #ffc83d; --accent-press: #e6b12c; --accent-soft: rgba(255,200,61,.16); --accent-text: #ffd978; }
+html[data-accent="green"] { --accent: #2ee6a6; --accent-press: #22c68c; --accent-soft: rgba(46,230,166,.16); --accent-text: #6ff0c4; }
+html[data-accent="white"] { --accent: #e8ecf5; --accent-press: #c9d0e0; --accent-soft: rgba(232,236,245,.14); --accent-text: #ffffff; }
+html[data-accent="yellow"] .pill-btn.highlight, html[data-accent="white"] .pill-btn.highlight, html[data-accent="green"] .pill-btn.highlight,
+html[data-accent="yellow"] .tm-ic.hl, html[data-accent="white"] .tm-ic.hl, html[data-accent="green"] .tm-ic.hl,
+html[data-accent="yellow"] .task-badge, html[data-accent="white"] .task-badge, html[data-accent="green"] .task-badge { color: #0b0f1a !important; }
+html.amoled { --bg: #000; --surface: #07090d; --surface-2: #0d1118; --surface-3: #151a24; --line: #1c2230; --line-soft: #12161f; }
+html.amoled body { background: #000; }
+.rng-bubble { position: fixed; z-index: 9999; transform: translateX(-50%) scale(.85); background: var(--accent); color: #fff; font-size: .72rem; font-weight: 800; padding: 3px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .12s, transform .12s; white-space: nowrap; }
+.rng-bubble.on { opacity: 1; transform: translateX(-50%) scale(1); }
+html[data-accent="yellow"] .rng-bubble, html[data-accent="white"] .rng-bubble, html[data-accent="green"] .rng-bubble { color: #0b0f1a; }
+.custom-range { touch-action: pan-y; }
+.custom-range::-webkit-slider-thumb { background: #fff !important; border: 3px solid var(--accent) !important; width: 16px !important; height: 16px !important; box-shadow: 0 2px 5px rgba(0,0,0,.5) !important; }
+
+.row-sub { display: block; font-size: .7rem; font-weight: 500; color: var(--muted); margin-top: 2px; }
+.explorer-row .row-left { min-width: 0; }
+.explorer-row .row-title { overflow: hidden; text-overflow: ellipsis; }
+/* Lighter on the GPU: no live blur behind the header / tab bar (it re-blurs every scrolled frame on weak phones) */
+html.astra-native .app-tabbar { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: #0a0f1c !important; }
+html.astra-native .site-header { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: #0d121d !important; }
+html.astra-native .settings-modal { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.app-tabbar button.active svg { filter: none !important; }
+
+/* ===== v2.10.19: Files menu, settings without tab bar, app info ===== */

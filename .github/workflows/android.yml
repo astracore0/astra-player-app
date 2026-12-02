@@ -19,6 +19,14 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v5
         with: { gradle-version: '8.11.1' }
+      - uses: actions/setup-node@v5
+        with: { node-version: '22' }
+      - name: Shrink the web files (smaller and faster to load; if this step fails the normal files are used)
+        continue-on-error: true
+        run: |
+          cd public
+          for f in js/*.js i18n.js subconv.js; do npx --yes esbuild@0.25.5 "$f" --minify --target=es2019 --allow-overwrite --outfile="$f" --log-level=error || cp "$f" "$f.bak"; done
+          for f in css/*.css; do npx --yes esbuild@0.25.5 "$f" --minify --allow-overwrite --outfile="$f" --log-level=error || true; done
       - name: Fetch whisper.cpp (optional, for the Whisper engine)
         run: git clone --depth 1 --branch v1.7.2 https://github.com/ggerganov/whisper.cpp android/app/src/main/cpp/whisper.cpp || echo "whisper.cpp not fetched"
       - name: Build APKs (arm32, arm64, universal; Whisper with fallback)
@@ -40,7 +48,7 @@ jobs:
                 exit 1
               fi
             fi
-            cp app/build/outputs/apk/release/*.apk "../dist/astra-player-app-v$V-$SUF.apk"
+            cp app/build/outputs/apk/release/*.apk "../dist/phoenix-media-v$V-$SUF.apk"
           }
           build_one armeabi-v7a arm32
           build_one arm64-v8a arm64
@@ -49,7 +57,7 @@ jobs:
         run: |
           V=$(grep -m1 versionName android/app/build.gradle.kts | sed -E 's/.*"([^"]+)".*/\1/')
           mkdir -p single
-          cp "dist/astra-player-app-v$V-arm32.apk" "single/astra-player-app-v$V.apk"
+          cp "dist/phoenix-media-v$V-arm32.apk" "single/astra-player-app-v$V.apk"
       - uses: actions/upload-artifact@v6
         with:
           name: astra-player-apk
@@ -64,7 +72,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           V=$(grep -m1 versionName android/app/build.gradle.kts | sed -E 's/.*"([^"]+)".*/\1/')
-          awk -v v="$V" '$0 ~ "^## "v" " {f=1; next} /^## / {f=0} f' CHANGELOG.md > notes.md || true
+          # Notes = every CHANGELOG entry newer than the last published release (so skipped versions are included too)
+          PREV=$(gh release list --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName' 2>/dev/null | sed 's/^v//')
+          if [ -n "$PREV" ] && [ "$PREV" != "$V" ] && grep -q "^## $PREV " CHANGELOG.md; then
+            awk -v p="$PREV" '$0 ~ "^## "p" " {exit} {print}' CHANGELOG.md | awk '/^## /{f=1} f' > notes.md
+            { echo "Everything new since $PREV:"; echo; cat notes.md; } > notes2.md && mv notes2.md notes.md
+          else
+            awk -v v="$V" '$0 ~ "^## "v" " {f=1; next} /^## / {f=0} f' CHANGELOG.md > notes.md || true
+          fi
           [ -s notes.md ] || echo "Astra Player $V" > notes.md
           # 2.10.38 = stable. 2.10.38-beta.1 / -alpha.1 / -experiment.1 are published as pre-releases (shown only to people on that update channel)
           PRE=""; CH="Stable"

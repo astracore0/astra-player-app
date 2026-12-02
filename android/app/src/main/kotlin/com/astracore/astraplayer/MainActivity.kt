@@ -255,7 +255,7 @@ class MainActivity : Activity() {
             if (r == "true") pendingGo = null else if (tries < 12) ui.postDelayed({ runGo(tries + 1) }, 700)
         }
     }
-    // "Open with Astra Player" from a file manager or another app.
+    // "Open with Phoenix Media" from a file manager or another app.
     private var pendingOpen: String? = null
     private fun takeView(i: Intent?) {
         if (i == null || i.action != Intent.ACTION_VIEW) return
@@ -611,7 +611,7 @@ class MainActivity : Activity() {
         @JavascriptInterface fun pinShortcut(name: String) {
             ui.post {
                 try {
-                    val label = name.trim().ifEmpty { "Astra Player" }
+                    val label = name.trim().ifEmpty { "Phoenix Media" }
                     if (!androidx.core.content.pm.ShortcutManagerCompat.isRequestPinShortcutSupported(this@MainActivity)) { toast("Your launcher does not support adding icons from apps"); return@post }
                     val i = Intent(this@MainActivity, MainActivity::class.java).setAction(Intent.ACTION_MAIN)
                     val sc = androidx.core.content.pm.ShortcutInfoCompat.Builder(this@MainActivity, "astra-" + label.hashCode())
@@ -712,7 +712,7 @@ class MainActivity : Activity() {
             } catch (e: Exception) { "" }
         }
         @JavascriptInterface fun saveText(name: String, text: String): String = saveTextIn("AstraPlayer-backup", name, text)
-        /** Opens Android's own battery-saving list so the user can set Astra Player to "Unrestricted" (no special permission needed). */
+        /** Opens Android's own battery-saving list so the user can set Phoenix Media to "Unrestricted" (no special permission needed). */
         @JavascriptInterface fun batteryInfo(): String = try {
             val pm = getSystemService(android.content.Context.POWER_SERVICE) as android.os.PowerManager
             JSONObject().put("saver", pm.isPowerSaveMode).put("ignoring", if (Build.VERSION.SDK_INT >= 23) pm.isIgnoringBatteryOptimizations(packageName) else true).toString()

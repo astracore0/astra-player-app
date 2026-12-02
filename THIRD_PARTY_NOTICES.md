@@ -1,6 +1,6 @@
 # Third-party notices
 
-Astra Player itself is MIT licensed (see `LICENSE`). It uses the following parts, which keep their own licenses.
+Phoenix Media itself is MIT licensed (see `LICENSE`). It uses the following parts, which keep their own licenses.
 Please check each project for its exact current terms.
 
 | Part | Used for | License |

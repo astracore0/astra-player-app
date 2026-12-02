@@ -3,8 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=overlays-content">
-  <title>Astra Player</title>
-  <link rel="stylesheet" href="style.css?v=2.10.14">
+  <title>Phoenix Media</title>
+  <link rel="stylesheet" href="css/01-base-and-layout.css">
+  <link rel="stylesheet" href="css/02-player-and-menus.css">
+  <link rel="stylesheet" href="css/03-ui-passes-v1.css">
+  <link rel="stylesheet" href="css/04-paused-overlay-and-cards.css">
+  <link rel="stylesheet" href="css/05-ambient-and-tasks.css">
+  <link rel="stylesheet" href="css/06-hud-seekbar-and-drawer.css">
+  <link rel="stylesheet" href="css/07-home-showcase.css">
+  <link rel="stylesheet" href="css/08-theme-controls.css">
+  <link rel="stylesheet" href="css/09-player-polish-2-10.css">
+  <link rel="stylesheet" href="css/10-settings-and-toasts.css">
+  <link rel="stylesheet" href="css/11-series-page-and-badges.css">
   <script>window.open = function() { return null; };</script>
 </head>
 <body>
@@ -13,7 +23,7 @@
   <header class="site-header">
     <div class="left-nav-trigger">
       <button type="button" class="logo-box logo-home" id="headerLogoBtn" aria-label="Home">
-        <svg class="logo-mark" width="28" height="28" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="24" fill="#1F5FE0"/><g transform="translate(54 54) scale(0.9) translate(-54 -54)"><path fill="#fff" fill-rule="evenodd" d="M54,24 L82,84 L69,84 L64,72 L44,72 L39,84 L26,84 Z M54,42 L60,59 L48,59 Z"/></g></svg><span class="logo-text">ASTRA <span>PLAYER</span></span>
+        <svg class="logo-mark" width="28" height="28" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="24" fill="#FF7A1A"/><g transform="translate(54 54) scale(0.9) translate(-54 -54)"><path fill="#fff" fill-rule="evenodd" d="M54,24 L82,84 L69,84 L64,72 L44,72 L39,84 L26,84 Z M54,42 L60,59 L48,59 Z"/></g></svg><span class="logo-text">ASTRA <span>PLAYER</span></span>
       </button>
     </div>
     <div class="header-right-tools">
@@ -37,7 +47,7 @@
     <div class="c1-top-header">
       <div>
         <span class="c1-kicker">STREAMING FOCUS</span>
-        <h1 class="c1-welcome">Welcome back to Astra</h1>
+        <h1 class="c1-welcome">Welcome back to Phoenix</h1>
       </div>
       <div class="home-search-box c1-search-box">
         <svg class="search-icon-inside" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -147,7 +157,7 @@
 
       <div class="custom-subtitle-display" id="subDisplayBox"></div>
       <div class="paused-info-layer" id="pausedInfoLayer">
-        <div class="paused-series-badge" id="pausedSeriesBadge">ASTRA STREAM</div>
+        <div class="paused-series-badge" id="pausedSeriesBadge">PHOENIX STREAM</div>
         <h2 class="paused-anime-title" id="pausedAnimeTitle">The Eminence in Shadow · S01E01</h2>
         <div class="paused-ep-desc" id="pausedEpDesc"></div>
         <div class="paused-stats-row">
@@ -586,7 +596,7 @@
 
   <section class="page-view" id="view-settings" data-sec="home">
     <div class="set-home" id="setHome">
-      <button type="button" class="set-row set-prof" data-sec="about"><span class="set-av" id="setAv">A</span><span class="set-tx"><b id="setProfName">Astra Player</b><small>Version, updates and support</small></span><svg class="set-chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button>
+      <button type="button" class="set-row set-prof" data-sec="about"><span class="set-av" id="setAv">A</span><span class="set-tx"><b id="setProfName">Phoenix Media</b><small>Version, updates and support</small></span><svg class="set-chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button>
       <div class="set-card">
       <button type="button" class="set-row" data-sec="general"><span class="set-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></span><span class="set-tx"><b>General</b><small>Language, app name, memory, animations, UI size</small></span><svg class="set-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button>
       <button type="button" class="set-row" data-sec="player"><span class="set-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor"/></svg></span><span class="set-tx"><b>Player</b><small>Seek step, decoder, performance, fullscreen</small></span><svg class="set-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button>
@@ -601,7 +611,7 @@
     <div class="settings-card appname-card gone" data-sec="general">
       <h5>App name</h5>
       <p>Shown in the top bar, the page title and the welcome text. The last word is shown in blue.</p>
-      <div class="appname-row"><input class="pref-select" id="prefAppName" maxlength="30" placeholder="Astra Player"><button class="pref-select" id="prefAppNameReset" type="button">Reset</button></div>
+      <div class="appname-row"><input class="pref-select" id="prefAppName" maxlength="30" placeholder="Phoenix Media"><button class="pref-select" id="prefAppNameReset" type="button">Reset</button></div>
       <button class="pill-btn" id="prefAppNameIcon" type="button" style="align-self:flex-start">Add home-screen icon with this name</button>
     </div>
     <div class="settings-card" data-sec="general">
@@ -716,7 +726,7 @@
       <div class="st-top" id="stTop"></div>
     </div>
     <div class="settings-card sub-card" data-sec="about" id="aboutCard">
-      <div class="about-hero"><b id="aboutName">Astra Player</b><span id="aboutVer"></span></div>
+      <div class="about-hero"><b id="aboutName">Phoenix Media</b><span id="aboutVer"></span></div>
       <div class="about-list" id="aboutList"><div class="about-row"><span>Loading...</span></div></div>
       <div class="setting-item">
         <div>
@@ -745,7 +755,7 @@
     </div>
     <div class="settings-card sub-card" data-sec="about">
       <h4 class="sub-h">Open source licenses</h4>
-      <p class="sub-info">Astra Player is free software (MIT). It is built with these parts. Full text: THIRD_PARTY_NOTICES.md on GitHub.</p>
+      <p class="sub-info">Phoenix Media is free software (MIT). It is built with these parts. Full text: THIRD_PARTY_NOTICES.md on GitHub.</p>
       <div class="about-list" id="licList"></div>
     </div>
     <div class="settings-card sub-card" data-sec="about">
@@ -785,7 +795,7 @@
     </div>
 
     <div class="settings-card" data-sec="general">
-      <div class="setting-item app-only"><div><h5>Keep running in background</h5><p>Set Astra Player to "Unrestricted" in the phone's battery list so Android does not close it</p></div><button type="button" class="pill-btn" id="btnBattery">Open</button></div>
+      <div class="setting-item app-only"><div><h5>Keep running in background</h5><p>Set Phoenix Media to "Unrestricted" in the phone's battery list so Android does not close it</p></div><button type="button" class="pill-btn" id="btnBattery">Open</button></div>
       <div class="setting-item">
         <div>
           <h5>Clear History Data</h5>
@@ -906,8 +916,23 @@
   </div>
 
   <script src="subconv.js"></script>
-  <script src="i18n.js?v=2.10.33"></script>
   <script src="i18n.js"></script>
-  <script src="script.js?v=2.10.4"></script>
+  <script src="js/01-sync-and-state.js"></script>
+  <script src="js/02-sound-engine.js"></script>
+  <script src="js/03-player-menu-and-subtitles.js"></script>
+  <script src="js/04-picture-filters-and-gestures.js"></script>
+  <script src="js/05-playback-engine-and-seekbar.js"></script>
+  <script src="js/06-player-ui-and-shortcuts.js"></script>
+  <script src="js/07-library-and-files.js"></script>
+  <script src="js/08-navigation-and-search.js"></script>
+  <script src="js/09-skip-resolution-and-covers.js"></script>
+  <script src="js/10-screen-fit-and-tasks.js"></script>
+  <script src="js/11-settings-widgets.js"></script>
+  <script src="js/12-cast-and-pages.js"></script>
+  <script src="js/13-app-info-stats-series.js"></script>
+  <script src="js/14-updates-details-recycle.js"></script>
+  <script src="js/15-gestures-and-extras.js"></script>
+  <script src="js/16-chromecast-saver-speed.js"></script>
+  <script src="js/17-zoom-boost-replay-sleep.js"></script>
 </body>
 </html>

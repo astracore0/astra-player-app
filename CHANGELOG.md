@@ -4,6 +4,21 @@ Every version and what is new in it. Newest first.
 
 **Version names:** `2.10.38` is a stable release. `2.10.38-beta.1`, `2.10.38-alpha.1` and `2.10.38-experiment.1` are early builds. They are published on GitHub as pre-releases and the app only offers them if you pick that channel in Settings > App info > Updates.
 
+## 2.25.2 (app)
+- New orange theme: the app logo, app icon, buttons, bars and highlights are now orange. Blue and the other colours are still available in Settings > Theme colour.
+- The GitHub project is now called phoenix-media. Update checks and the release page use the new address; downloads are named phoenix-media-v<version>-<phone type>.apk.
+
+## 2.25.0 (app)
+- The app is now called **Phoenix Media** (it was Astra Player). Your videos, history and settings stay as they are, and updates install over the old app. If you gave the app a custom name before, that name is kept.
+- The code is split into small files (one per area), so changes are quicker and safer.
+- Faster loading: the app files are shrunk when built on GitHub, and a duplicate load of the language file was removed.
+
+## 2.24.0 (app)
+- Release script now also publishes and uploads the APKs by itself if the GitHub build did not.
+
+## 2.23.0 (app)
+- Release notes on GitHub now list everything new since the previous release, not only the latest version.
+
 ## 2.22.0 (app)
 - New notification style: a coloured bar on the left, a coloured icon and title on top, and the message below. Blue for notes, green for done, yellow for warnings, red for errors.
 

@@ -1,4 +1,4 @@
-/* Astra Player - interface language. Looks up the English text of labels and swaps it for the chosen language.
+/* Phoenix Media - interface language. Looks up the English text of labels and swaps it for the chosen language.
    Anything without a translation stays in English. Order: hi, es, fr, pt, de, id */
 (function () {
   const LANGS = [['en', 'English'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['pt', 'Português'], ['de', 'Deutsch'], ['id', 'Bahasa Indonesia']];

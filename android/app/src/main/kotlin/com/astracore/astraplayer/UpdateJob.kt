@@ -30,7 +30,7 @@ class UpdateJob : JobService() {
 
     companion object {
         private const val ID = 7421
-        private const val URL_GRADLE = "https://raw.githubusercontent.com/astracore0/astra-player-app/main/android/app/build.gradle.kts"
+        private const val URL_GRADLE = "https://raw.githubusercontent.com/astracore0/phoenix-media/main/android/app/build.gradle.kts"
 
         fun schedule(c: Context, on: Boolean) {
             try {
@@ -66,7 +66,7 @@ class UpdateJob : JobService() {
                 nm.createNotificationChannel(NotificationChannel("astra_upd", "App updates", NotificationManager.IMPORTANCE_DEFAULT))
             val pi = PendingIntent.getActivity(c, 90, Intent(c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             val b = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(c, "astra_upd") else @Suppress("DEPRECATION") Notification.Builder(c)
-            nm.notify(9001, b.setSmallIcon(R.mipmap.ic_launcher).setContentTitle("Astra Player $remote is available").setContentText("Open the app to update.").setContentIntent(pi).setAutoCancel(true).build())
+            nm.notify(9001, b.setSmallIcon(R.mipmap.ic_launcher).setContentTitle("Phoenix Media $remote is available").setContentText("Open the app to update.").setContentIntent(pi).setAutoCancel(true).build())
             sp.edit().putString("notified", remote).apply()
         }
     }

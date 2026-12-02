@@ -1,0 +1,199 @@
+/* ===== v1.26 Ambient Anime/Media Background (Active only in Online Mode) ===== */
+.astra-ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  filter: blur(28px) brightness(0.28) saturate(1.25);
+  transform: scale(1.08);
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+.astra-ambient-bg.active {
+  opacity: 1;
+}
+
+
+/* ===== v1.26.1 Ambient Background Visibility Fix ===== */
+.astra-ambient-bg {
+  z-index: 0 !important;
+  opacity: 0;
+  filter: blur(24px) brightness(0.34) saturate(1.3);
+}
+.astra-ambient-bg.active {
+  opacity: 0.85 !important;
+}
+.site-header, .page-view {
+  position: relative;
+  z-index: 1;
+}
+body:has(.astra-ambient-bg.active) {
+  background: #06080d !important;
+}
+
+
+/* ===== v1.26.3 Full Thumbnail Fit & YouTube Playlist Badge ===== */
+.deck-thumb, .q-thumb, .history-thumb, .vid-info-thumb {
+  background-size: cover !important;
+  background-color: #05070b !important;
+  background-repeat: no-repeat !important;
+}
+.youtube-folder-badge {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #ff0000;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(255,0,0,0.4);
+}
+
+/* ===== v1.21.7 ===== */
+#btnPickFolderBrowse span, #btnAttachSubtitleFolder span { display: inline !important; }
+.upload-zone-bar .pill-btn { gap: 7px; }
+.path-input-group { position: relative; }
+.path-suggest { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 6px); background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; z-index: 60; }
+.path-suggest.open { display: block; animation: fade .14s ease; }
+.ps-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px; background: transparent; border: 0; border-bottom: 1px solid var(--line-soft); color: var(--text); font: inherit; font-size: .86rem; text-align: left; cursor: pointer; }
+.ps-item:last-child { border-bottom: 0; }
+.ps-item svg { flex: none; color: var(--accent); }
+.ps-item span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ps-item:hover, .ps-item:active { background: var(--accent-soft); }
+html.guest .host-only { display: none !important; }
+.q-info { border-left: 3px solid var(--amber); }
+.q-info h5 { color: var(--amber); }
+
+/* Task filters: compact, scrollable tabs with clear state */
+.task-filter-tabs { display:flex; gap:7px; overflow-x:auto; padding:10px 0 14px; scrollbar-width:none; }
+.task-filter-tabs::-webkit-scrollbar { display:none; }
+.task-filter-tabs button { flex:0 0 auto; border:1px solid var(--line); background:var(--surface-2); color:var(--text-2); border-radius:999px; padding:8px 15px; font:700 .82rem inherit; cursor:pointer; }
+.task-filter-tabs button.active { color:#fff; background:var(--accent-soft); border-color:var(--accent); }
+.task-badge { max-width: min(58vw, 270px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:.68rem; }
+@media (max-width:520px) {
+  .task-filter-tabs button { padding:8px 12px; }
+  .timeline-meta-row .chapter-pill-trigger { max-width:65%; }
+}
+
+.deck-thumb.thumb-fallback::after, .history-thumb.thumb-fallback::after { display:none !important; }
+.deck-thumb.thumb-fallback::before, .history-thumb.thumb-fallback::before { color:var(--text-2); text-shadow:0 1px 8px rgba(0,0,0,.35); }
+
+
+/* ===== Astra Player UI correction: upload actions (mobile + desktop) =====
+   The legacy icon-only rule fixed these two buttons at 38px while the
+   v1.21.7 rule restored their text. Let the controls size to their content. */
+#view-player .upload-zone-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 0 14px;
+  min-height: 0;
+  box-sizing: border-box;
+}
+#view-player #btnPickFolderBrowse,
+#view-player #btnAttachSubtitleFolder {
+  display: inline-flex !important;
+  flex: 0 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100%;
+  min-height: 42px;
+  height: auto;
+  padding: 0 14px !important;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  box-sizing: border-box;
+  line-height: 1.2;
+}
+#view-player #btnPickFolderBrowse svg,
+#view-player #btnAttachSubtitleFolder svg {
+  display: block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+}
+#view-player #btnPickFolderBrowse span,
+#view-player #btnAttachSubtitleFolder span {
+  display: inline !important;
+  position: static !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  clip: auto !important;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+@media (max-width: 520px) {
+  #view-player .upload-zone-bar {
+    gap: 9px;
+    padding: 10px 0 14px;
+  }
+  #view-player #btnPickFolderBrowse,
+  #view-player #btnAttachSubtitleFolder {
+    min-height: 44px;
+    padding: 0 12px !important;
+    font-size: .82rem;
+    flex: 0 0 auto !important;
+  }
+}
+
+
+/* Next-chapter control sits directly above the playback time. */
+.timeline-meta-row { align-items: flex-end; }
+.timeline-time-stack {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 3px;
+  margin-left: auto;
+  min-width: max-content;
+}
+.timeline-meta-row .time-label {
+  margin-left: 0;
+  line-height: 1.15;
+}
+.timeline-time-stack #skipChapterBtn {
+  position: static;
+  width: 30px;
+  min-width: 30px;
+  height: 24px;
+  min-height: 24px;
+  padding: 2px 5px;
+  border-radius: 7px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.timeline-time-stack #skipChapterBtn svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+@media (max-width: 520px) {
+  .timeline-time-stack { gap: 2px; }
+  .timeline-time-stack #skipChapterBtn {
+    width: 28px;
+    min-width: 28px;
+    height: 22px;
+    min-height: 22px;
+  }
+}

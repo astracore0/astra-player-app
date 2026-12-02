@@ -1,0 +1,591 @@
+/* ===== v1.21.8-flow: Next Chapter Button Above Timer & Compact Seekbar ===== */
+.timeline-time-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  justify-content: flex-end !important;
+  gap: 4px !important;
+  margin-left: auto !important;
+}
+.timeline-time-stack #skipChapterBtn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 32px !important;
+  height: 26px !important;
+  min-height: 26px !important;
+  padding: 2px 8px !important;
+  border-radius: 7px !important;
+  background: rgba(15, 23, 42, 0.9) !important;
+  border: 1px solid rgba(255,138,61, 0.5) !important;
+  color: #fff !important;
+}
+.timeline-time-stack #skipChapterBtn[style*="display: none"],
+.timeline-time-stack #skipChapterBtn[style*="display:none"] {
+  display: none !important;
+}
+.timeline-box .custom-track-wrapper {
+  width: calc(100% - 28px) !important;
+  margin: 0 auto !important;
+}
+@media (max-width: 520px) {
+  .timeline-box .custom-track-wrapper {
+    width: calc(100% - 20px) !important;
+  }
+}
+
+
+/* ===== v1.21.9-flow: Episode Description on Pause Screen & Player Top Title ===== */
+.paused-ep-desc {
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  margin-top: 4px;
+  line-height: 1.35;
+  max-width: min(440px, 82vw);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+.paused-ep-desc:empty {
+  display: none;
+}
+.player-wrapper:fullscreen .paused-ep-desc,
+.player-wrapper:-webkit-full-screen .paused-ep-desc,
+.player-wrapper.fake-fs .paused-ep-desc,
+
+.player-wrapper.astra-fs .paused-ep-desc {
+  font-size: 0.84rem;
+  max-width: min(560px, 70vw);
+  margin-top: 6px;
+}
+
+.player-top-desc {
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  margin-top: 3px;
+  line-height: 1.3;
+  max-width: 66vw;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+.player-top-desc:empty {
+  display: none;
+}
+@media (max-width: 640px) {
+  .player-top-desc {
+    font-size: 0.66rem;
+    -webkit-line-clamp: 1;
+    max-width: 58vw;
+  }
+}
+
+
+/* ===== v1.21.10-flow: 4-Line Paused Screen Layout ===== */
+.paused-info-layer {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 5px !important;
+  max-width: 86% !important;
+}
+.paused-series-badge {
+  display: inline-block !important;
+  font-size: 0.62rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  color: var(--accent-text, #ffb27a) !important;
+  background: rgba(255,138,61, 0.2) !important;
+  border: 1px solid rgba(96, 165, 250, 0.4) !important;
+  padding: 2px 8px !important;
+  border-radius: 5px !important;
+  margin: 0 !important;
+}
+.paused-anime-title {
+  font-size: 1.06rem !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9) !important;
+}
+.paused-ep-desc {
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+  line-height: 1.25 !important;
+  max-width: 100% !important;
+  -webkit-line-clamp: 1 !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.92) !important;
+}
+.paused-ep-desc:empty {
+  display: none !important;
+}
+.paused-stats-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin-top: 2px !important;
+}
+.paused-stat-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #e2e8f0 !important;
+  background: rgba(15, 23, 42, 0.82) !important;
+  border: 1px solid rgba(148, 163, 184, 0.28) !important;
+  padding: 3px 8px !important;
+  border-radius: 6px !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85) !important;
+}
+.paused-stat-pill.tech {
+  color: var(--mint) !important;
+  border-color: rgba(46, 230, 166, 0.32) !important;
+}
+.player-wrapper:fullscreen .paused-anime-title,
+.player-wrapper:-webkit-full-screen .paused-anime-title,
+.player-wrapper.fake-fs .paused-anime-title,
+
+.player-wrapper.astra-fs .paused-anime-title {
+  font-size: 1.45rem !important;
+}
+.player-wrapper:fullscreen .paused-ep-desc,
+.player-wrapper:-webkit-full-screen .paused-ep-desc,
+.player-wrapper.fake-fs .paused-ep-desc,
+
+.player-wrapper.astra-fs .paused-ep-desc {
+  font-size: 1.02rem !important;
+}
+.player-wrapper:fullscreen .paused-stat-pill,
+.player-wrapper:-webkit-full-screen .paused-stat-pill,
+.player-wrapper.fake-fs .paused-stat-pill,
+
+.player-wrapper.astra-fs .paused-stat-pill {
+  font-size: 0.78rem !important;
+  padding: 4px 10px !important;
+}
+
+
+/* ===== v1.21.12-flow: Next Chapter Button Below Lock Button (Exact Size & Theme Match) ===== */
+.top-right-btn-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+.top-right-btn-stack #skipChapterBtn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  min-width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 9px !important;
+  border-radius: var(--r-s) !important;
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+.top-right-btn-stack #skipChapterBtn.highlight {
+  border-color: var(--accent) !important;
+  background: var(--surface-2) !important;
+  color: var(--accent) !important;
+}
+.top-right-btn-stack #skipChapterBtn:hover {
+  background: var(--surface-3) !important;
+  border-color: var(--accent) !important;
+}
+.top-right-btn-stack #skipChapterBtn:active {
+  transform: scale(0.9) !important;
+  background: var(--accent-soft) !important;
+}
+.top-right-btn-stack #skipChapterBtn[style*="display: none"],
+.top-right-btn-stack #skipChapterBtn[style*="display:none"] {
+  display: none !important;
+}
+.top-right-btn-stack #skipChapterBtn .sr-only {
+  display: none !important;
+}
+.player-wrapper.is-locked .top-right-btn-stack #skipChapterBtn {
+  display: none !important;
+}
+@media (max-width: 640px) {
+  .top-right-btn-stack {
+    gap: 6px;
+  }
+  .top-right-btn-stack #skipChapterBtn {
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 6px !important;
+  }
+}
+
+
+/* ===== v1.21.14-flow: Safe Seekbar + Structured Top Left/Right HUD ===== */
+.top-overlay {
+  padding: 10px 14px 24px !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+}
+.top-title-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.top-title-pill {
+  background: rgba(6, 10, 18, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 9px;
+  padding: 5px 10px;
+  max-width: 100%;
+}
+.top-title-pill h3 {
+  font-size: 0.9rem !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+  line-height: 1.25 !important;
+}
+.top-folder-path {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  padding: 2px 8px;
+  border-radius: 6px;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.top-badges-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+  margin-top: 0 !important;
+}
+.paused-stat-pill.bit-ok {
+  color: #4ade80 !important;
+  border-color: rgba(74, 222, 128, 0.35) !important;
+}
+.paused-stat-pill.bit-10 {
+  color: #fb7185 !important;
+  border-color: rgba(251, 113, 133, 0.4) !important;
+}
+
+/* Top-Right 2-Row HUD */
+.top-right-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 6px !important;
+  flex: none !important;
+}
+.top-right-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.top-stat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 8px;
+  background: rgba(8, 12, 22, 0.84);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: #f1f5f9;
+  font-size: 0.71rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.top-stat-badge b {
+  color: var(--accent-text, #ffb27a);
+  font-weight: 800;
+}
+.net-ping-badge .np-dot {
+  opacity: 0.5;
+}
+.net-ping-badge.ping-good .ping-svg,
+.net-ping-badge.ping-good #netPingText {
+  color: #4ade80;
+}
+.net-ping-badge.ping-warn .ping-svg,
+.net-ping-badge.ping-warn #netPingText {
+  color: #fbbf24;
+}
+.net-ping-badge.ping-bad .ping-svg,
+.net-ping-badge.ping-bad #netPingText {
+  color: #fb7185;
+}
+.top-hud-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  width: auto !important;
+  min-width: 74px !important;
+  padding: 0 10px !important;
+  border-radius: 8px !important;
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line) !important;
+  color: #ffffff !important;
+  font-size: 0.71rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.03em;
+}
+.top-hud-btn span {
+  display: inline !important;
+}
+.top-hud-btn.is-locked-btn {
+  background: rgba(244, 63, 94, 0.2) !important;
+  border-color: #fb7185 !important;
+  color: #fb7185 !important;
+}
+.top-hud-btn.highlight {
+  border-color: var(--accent) !important;
+  color: #ffc999 !important;
+}
+.top-hud-btn[style*="display: none"],
+.top-hud-btn[style*="display:none"] {
+  display: none !important;
+}
+.player-wrapper.is-locked .top-right-row:nth-child(2),
+.player-wrapper.is-locked .top-stat-badge {
+  display: none !important;
+}
+
+/* Undo Seek Pill */
+.undo-seek-btn {
+  background: rgba(255,138,61, 0.25);
+  border: 1px solid rgba(96, 165, 250, 0.55);
+  color: #ffc999;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.undo-seek-btn:active {
+  transform: scale(0.94);
+}
+
+@media (max-width: 640px) {
+  .top-overlay { padding: 8px 10px 20px !important; }
+  .top-title-pill { padding: 4px 8px; }
+  .top-title-pill h3 { font-size: 0.78rem !important; }
+  .top-folder-path { display: block !important; font-size: 0.62rem; max-width: 52vw; }
+  .top-stat-badge { height: 28px; padding: 0 7px; font-size: 0.64rem; }
+  .top-hud-btn { height: 28px !important; min-height: 28px !important; min-width: 62px !important; padding: 0 7px !important; font-size: 0.64rem !important; }
+}
+
+
+/* ===== v1.21.16-flow: Chapter Snap Highlight & Next Ep Button ===== */
+.chapter-label.chapter-pill-trigger.snapped {
+  border-color: var(--accent) !important;
+  background: rgba(37, 99, 235, 0.35) !important;
+  box-shadow: 0 0 12px rgba(255,138,61, 0.55) !important;
+  transform: scale(1.04);
+}
+.top-hud-btn.next-ep-mode {
+  background: linear-gradient(135deg, var(--accent), #e6762c) !important;
+  border-color: var(--accent-text, #ffb27a) !important;
+  color: #ffffff !important;
+}
+
+
+/* ===== v1.21.18-flow: Prominent Playing Episode Card in Episodes Drawer ===== */
+.drawer-ep-row.drawer-ep-card.active {
+  padding: 12px 10px !important;
+  background: linear-gradient(135deg, rgba(255,138,61, 0.24), rgba(37, 99, 235, 0.12)) !important;
+  border: 1.5px solid var(--accent) !important;
+  border-left: 4px solid var(--accent) !important;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25) !important;
+  transform: scale(1.01);
+}
+.drawer-ep-row.drawer-ep-card.active .drawer-ep-thumb {
+  width: 112px !important;
+  height: 64px !important;
+  border: 1.5px solid var(--accent) !important;
+}
+.drawer-ep-row.drawer-ep-card.active .drawer-ep-title {
+  font-size: 0.94rem !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  white-space: normal !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+}
+.drawer-ep-row.drawer-ep-card.active .drawer-ep-sub {
+  font-size: 0.74rem !important;
+  color: #ffc999 !important;
+  font-weight: 600 !important;
+  margin-top: 4px !important;
+}
+
+
+/* ===== v1.21.21-flow: Pro Task Manager Cards & Status Badges ===== */
+.task-section-hdr {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 8px 0 2px;
+  padding-left: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.task-section-hdr::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line-soft);
+}
+.task-pill-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.task-pill-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.task-pill-status.st-active {
+  background: rgba(46, 230, 166, 0.14);
+  color: #2ee6a6;
+  border-color: rgba(46, 230, 166, 0.35);
+}
+.task-pill-status.st-active i {
+  background: #2ee6a6;
+  box-shadow: 0 0 8px #2ee6a6;
+}
+.task-pill-status.st-queue {
+  background: rgba(251, 191, 36, 0.14);
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.35);
+}
+.task-pill-status.st-queue i {
+  background: #fbbf24;
+}
+.task-pill-status.st-aborted {
+  background: rgba(148, 163, 184, 0.14);
+  color: #94a3b8;
+  border-color: rgba(148, 163, 184, 0.3);
+}
+.task-pill-status.st-aborted i {
+  background: #94a3b8;
+}
+.task-pill-status.st-error {
+  background: rgba(255, 93, 115, 0.15);
+  color: #ff5d73;
+  border-color: rgba(255, 93, 115, 0.4);
+}
+.task-pill-status.st-error i {
+  background: #ff5d73;
+  box-shadow: 0 0 8px #ff5d73;
+}
+.task-pill-status.st-done {
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.35);
+}
+.task-pill-status.st-done i {
+  background: #38bdf8;
+}
+
+/* Progress Row: 1/12 -----°------ 0.1% */
+.task-prog-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0;
+  font-variant-numeric: tabular-nums;
+}
+.task-chunk-txt, .task-pct-txt {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.task-pct-txt {
+  color: #fff;
+  min-width: 42px;
+  text-align: right;
+}
+.task-track {
+  position: relative;
+  flex: 1;
+  height: 5px;
+  background: var(--surface-3);
+  border-radius: 999px;
+}
+.task-track-fill {
+  position: relative;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.35s var(--ease);
+}
+
+.task-card.done .task-track-fill {
+  background: #2ee6a6;
+}
+.task-card.done 
+.task-card.error .task-track-fill {
+  background: #ff5d73;
+}
+.task-card.error 
+.task-card.cancelled .task-track-fill {
+  background: #64748b;
+}
+.task-card.cancelled 
+
+.task-metrics-line {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+.task-error-box {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #ff7b8a;
+  background: rgba(255, 93, 115, 0.12);
+  border: 1px solid rgba(255, 93, 115, 0.35);
+  border-radius: 8px;
+  padding: 7px 10px;
+  line-height: 1.35;
+}

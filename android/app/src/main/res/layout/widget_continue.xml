@@ -13,7 +13,7 @@
             android:layout_marginTop="2dp" android:text="Nothing yet" android:textColor="#FFFFFF" android:textSize="14sp"
             android:textStyle="bold" android:maxLines="2" android:ellipsize="end" />
         <TextView android:id="@+id/w_sub" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="2dp" android:text="Open Astra Player" android:textColor="#9AA6C0" android:textSize="11sp" android:maxLines="1" />
+            android:layout_marginTop="2dp" android:text="Open Phoenix Media" android:textColor="#9AA6C0" android:textSize="11sp" android:maxLines="1" />
         <ProgressBar android:id="@+id/w_bar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent"
             android:layout_height="4dp" android:layout_marginTop="7dp" android:max="100" android:progress="0"
             android:progressTint="#3B82F6" android:progressBackgroundTint="#26FFFFFF" />

@@ -1,0 +1,402 @@
+/* ===== v1.22.1-showcase-c1: Exact Concept 1 Streaming Focus Layout ===== */
+.c1-top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.c1-kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.c1-welcome {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+.c1-search-box {
+  width: 100%;
+  max-width: 340px;
+}
+.c1-search-box input {
+  padding: 10px 16px 10px 40px !important;
+  font-size: 0.85rem !important;
+}
+
+/* Immersive Full-Bleed Backdrop Hero */
+.c1-hero {
+  position: relative;
+  border-radius: 18px !important;
+  border: 1px solid var(--line) !important;
+  border-left: 1px solid var(--line) !important;
+  padding: 0 !important;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+  background: #0b0f18 !important;
+}
+.c1-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 25%;
+  filter: brightness(0.45) saturate(1.25);
+  transform: scale(1.04);
+  transition: background-image 0.4s ease;
+  z-index: 0;
+}
+.c1-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #090c12 0%, rgba(9, 12, 18, 0.84) 55%, rgba(9, 12, 18, 0.35) 100%);
+  z-index: 1;
+}
+.c1-hero-inner {
+  position: relative;
+  z-index: 2;
+  padding: 22px 24px 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.c1-hero-left {
+  max-width: 580px;
+  gap: 8px !important;
+}
+.c1-badge-continue {
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  background: rgba(255,138,61, 0.2);
+  border: 1px solid rgba(255,138,61, 0.5);
+  color: #ffc999;
+}
+.c1-badge-tech {
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  background: rgba(11, 15, 24, 0.85);
+  border: 1px solid var(--line);
+  color: var(--mint);
+}
+.c1-badge-prog {
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  background: rgba(11, 15, 24, 0.85);
+  border: 1px solid var(--line);
+  color: #cbd5e1;
+}
+.c1-hero-title {
+  font-size: 1.65rem !important;
+  font-weight: 900 !important;
+  color: #ffffff !important;
+  line-height: 1.18 !important;
+}
+.c1-hero-ep-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+.c1-hero-ep-name:empty {
+  display: none;
+}
+.c1-hero-path {
+  font-size: 0.74rem !important;
+  color: #94a3b8 !important;
+}
+.c1-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+}
+.c1-btn-resume {
+  padding: 10px 18px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 22px rgba(255,138,61, 0.35);
+}
+.c1-btn-next {
+  padding: 10px 16px !important;
+  border-radius: 12px !important;
+  background: rgba(26, 34, 50, 0.9) !important;
+  border: 1px solid var(--line) !important;
+}
+
+/* Right Mini Preview Card inside Hero (Desktop/Tablet) */
+.c1-hero-preview {
+  width: 245px;
+  flex: none;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #0b0f18;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+}
+.c1-preview-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--surface-2);
+  background-size: cover;
+  background-position: center;
+}
+.c1-preview-dur {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.82);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #fff;
+}
+.c1-preview-cap {
+  padding: 8px 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bottom Edge Sleek Progress Bar */
+.c1-hero-bar-track {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.c1-hero-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.35s var(--ease);
+}
+
+/* Combined Up Next & Watch History Rail */
+.c1-muted-sub {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+#historyGrid.c1-rail .history-deck-card {
+  flex: 0 0 min(240px, 66vw) !important;
+  border-radius: 13px !important;
+  background: var(--surface) !important;
+}
+#historyGrid.c1-rail .history-deck-card.is-next {
+  border-style: dashed !important;
+  border-color: var(--line) !important;
+  opacity: 1 !important;
+}
+
+/* 16:9 Wide Anime Library Cards (Exact Showcase Style) */
+.c1-series-grid {
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)) !important;
+  gap: 14px !important;
+}
+.c1-series-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), border-color 0.2s, box-shadow 0.2s;
+}
+.c1-series-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+.c1-series-card:active {
+  transform: scale(0.97);
+}
+.c1-series-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--surface-2);
+  background-size: cover !important;
+  background-position: center !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.c1-series-thumb::before {
+  content: attr(data-initial);
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--surface-3);
+}
+.c1-series-thumb.has-img::before {
+  display: none;
+}
+.c1-eps-pill {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.82);
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+.c1-series-body {
+  padding: 11px 12px;
+}
+.c1-series-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.c1-series-title span {
+  color: var(--accent);
+}
+.c1-series-sub {
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+/* Compact HUD System & Engine Strip */
+.c1-footer-strip {
+  border-radius: 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 11px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.76rem;
+}
+.c1-footer-counts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.c1-footer-counts strong {
+  color: #ffffff;
+  font-size: 0.88rem;
+}
+.c1-dot {
+  color: var(--line);
+}
+.c1-footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.c1-pill-mint {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(46, 230, 166, 0.1);
+  border: 1px solid rgba(46, 230, 166, 0.3);
+  color: var(--mint);
+  font-weight: 700;
+}
+.c1-pill-blue {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(255,138,61, 0.1);
+  border: 1px solid rgba(255,138,61, 0.3);
+  color: #ffc999;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .c1-hero-preview { display: none !important; }
+  .c1-hero-inner { padding: 18px 16px 16px; }
+  .c1-hero-title { font-size: 1.25rem !important; }
+  .c1-search-box { max-width: 100%; }
+}
+@media (max-width: 640px) {
+  .c1-series-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .c1-welcome { font-size: 1.2rem; }
+}
+
+
+/* ===== v1.22.2-stats: Playlists & Total Media boxes below Hero ===== */
+.home-stats-boxes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.hstat-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.hstat-lbl {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.hstat-val {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-stats-boxes { margin: 14px 0 18px; }
+.library-head { display: flex; align-items: center; gap: 8px; }
+.library-size-count { font-size: 0.75rem; font-weight: 600; color: var(--muted); }
+
+/* ===== Themed text covers (offline thumbnails) ===== */
+.text-cover {
+  --cv-h: 214;
+  background: linear-gradient(135deg, hsl(var(--cv-h) 55% 16%), hsl(var(--cv-h) 45% 8%)) !important;
+}
+.text-cover::before {
+  content: attr(data-cover) !important;
+  display: block !important;
+  max-width: 82%;
+  text-align: center;
+  font-size: clamp(0.8rem, 2.4vw, 1.05rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.25;
+  color: hsl(var(--cv-h) 90% 68%) !important;
+  text-shadow: none !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.text-cover::after { display: none !important; }
+
+/* ===== buffering never blocks the player: taps pass through (pause, +/-10s, settings, show controls) ===== */
+.player-loading-spinner { pointer-events: none; background: rgba(0, 0, 0, 0.35); }

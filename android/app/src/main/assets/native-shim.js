@@ -1,4 +1,4 @@
-/* Astra Player (Android app): connects the web UI to the native player and the in-app data layer. */
+/* Phoenix Media (Android app): connects the web UI to the native player and the in-app data layer. */
 (function () {
   if (!window.AstraNative) return;
   var N = window.AstraNative;

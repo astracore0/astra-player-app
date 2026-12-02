@@ -1,0 +1,472 @@
+/* ===== v1.24.1 UI upgrades: Clean Paused Vignette, Hide Subs on Pause, Thin Seekbar, Normal vs Fullscreen Sizing ===== */
+
+/* 1. Hide subtitles when paused info overlay is showing */
+.player-wrapper.is-paused-ui .custom-subtitle-display,
+.player-wrapper.is-paused-ui #subTopBox,
+.player-wrapper.is-paused-ui .sub-pos-layer {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: opacity 0.18s ease;
+}
+
+/* 2. No blur on video — crisp dark cinematic vignette instead */
+.player-wrapper.is-paused-ui .gl-viewport {
+  filter: brightness(0.58) !important;
+  transition: filter 0.25s ease;
+}
+.player-wrapper.is-paused-ui::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(4, 7, 14, 0.86) 0%, rgba(4, 7, 14, 0.45) 52%, rgba(4, 7, 14, 0.15) 100%);
+}
+
+/* 3. Paused Info Overlay — Normal Screen vs Fullscreen Sizing */
+.paused-info-layer {
+  position: absolute;
+  left: 16px;
+  top: 24%;
+  max-width: 78%;
+  z-index: 16;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.22s ease, transform 0.22s var(--ease);
+}
+.player-wrapper.is-paused-ui .paused-info-layer {
+  opacity: 1;
+  transform: none;
+}
+.paused-series-badge {
+  display: inline-block;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent-text, #ffb27a);
+  background: rgba(255,138,61, 0.18);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  padding: 2px 7px;
+  border-radius: 5px;
+  margin-bottom: 5px;
+}
+.paused-anime-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.18;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+.paused-meta-row {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--mint);
+  margin: 4px 0;
+}
+.paused-ep-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+}
+
+/* Fullscreen scaling for Paused Info Overlay */
+.player-wrapper:fullscreen .paused-info-layer,
+.player-wrapper:-webkit-full-screen .paused-info-layer,
+.player-wrapper.fake-fs .paused-info-layer,
+
+
+/* Fullscreen scaling for Paused Info Overlay */
+.player-wrapper.astra-fs .paused-info-layer {
+  left: 28px;
+  top: 26%;
+  max-width: min(520px, 65%);
+}
+.player-wrapper:fullscreen .paused-series-badge,
+.player-wrapper:-webkit-full-screen .paused-series-badge,
+.player-wrapper.fake-fs .paused-series-badge,
+
+.player-wrapper.astra-fs .paused-series-badge {
+  font-size: 0.68rem;
+  padding: 3px 9px;
+  margin-bottom: 8px;
+}
+.player-wrapper:fullscreen .paused-anime-title,
+.player-wrapper:-webkit-full-screen .paused-anime-title,
+.player-wrapper.fake-fs .paused-anime-title,
+
+.player-wrapper.astra-fs .paused-anime-title {
+  font-size: 1.55rem;
+}
+.player-wrapper:fullscreen .paused-meta-row,
+.player-wrapper:-webkit-full-screen .paused-meta-row,
+.player-wrapper.fake-fs .paused-meta-row,
+
+.player-wrapper.astra-fs .paused-meta-row {
+  font-size: 0.78rem;
+  margin: 6px 0 8px;
+}
+.player-wrapper:fullscreen .paused-ep-title,
+.player-wrapper:-webkit-full-screen .paused-ep-title,
+.player-wrapper.fake-fs .paused-ep-title,
+
+.player-wrapper.astra-fs .paused-ep-title {
+  font-size: 1rem;
+}
+
+/* 4. Thin Seekbar when idle, expands smoothly when touched/hovered */
+.custom-track-wrapper {
+  height: 3px !important;
+  transition: height 0.16s ease;
+}
+.timeline-box:hover .custom-track-wrapper,
+.timeline-box:active .custom-track-wrapper {
+  height: 7px !important;
+}
+.track-played::after {
+  width: 11px !important;
+  height: 11px !important;
+  margin-top: -5.5px !important;
+  right: -5.5px !important;
+}
+.timeline-box:active .track-played::after,
+.timeline-box:hover .track-played::after {
+  width: 15px !important;
+  height: 15px !important;
+  margin-top: -7.5px !important;
+  right: -7.5px !important;
+}
+
+/* 5. Bigger, Easy-to-Tap Chapter Pill (Normal vs Fullscreen) */
+.timeline-box {
+  padding-top: 26px !important;
+}
+.chapter-label.chapter-pill-trigger {
+  position: static !important;
+  pointer-events: auto !important;
+  cursor: pointer;
+  z-index: 8 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  top: -6px !important;
+  min-height: 28px;
+  padding: 4px 11px !important;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  color: #f8fafc;
+  font-size: 0.74rem !important;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+.chapter-label.chapter-pill-trigger::after {
+  content: "›";
+  font-size: 1.05rem;
+  line-height: 1;
+  color: var(--accent);
+  font-weight: 800;
+}
+.chapter-label.chapter-pill-trigger:active {
+  background: var(--accent-soft);
+  transform: scale(0.96);
+}
+
+/* Bigger Chapter Pill in Fullscreen */
+.player-wrapper:fullscreen .timeline-box,
+.player-wrapper:-webkit-full-screen .timeline-box,
+.player-wrapper.fake-fs .timeline-box,
+
+
+/* Bigger Chapter Pill in Fullscreen */
+.player-wrapper.astra-fs .timeline-box {
+  padding-top: 8px !important;
+}
+.player-wrapper:fullscreen .chapter-label.chapter-pill-trigger,
+.player-wrapper:-webkit-full-screen .chapter-label.chapter-pill-trigger,
+.player-wrapper.fake-fs .chapter-label.chapter-pill-trigger,
+
+.player-wrapper.astra-fs .chapter-label.chapter-pill-trigger {
+  min-height: 34px;
+  padding: 6px 14px !important;
+  font-size: 0.84rem !important;
+  border-radius: 9px;
+}
+
+/* Prev/Next episode disabled state & Episodes button label */
+#prevEpBtn:disabled, #nextEpBtn:disabled { opacity: 0.35; pointer-events: none; }
+#floatingEpisodesBtn span { display: inline !important; }
+#floatingEpisodesBtn { width: auto !important; padding: 6px 11px !important; }
+
+/* Thumbnail cards inside Floating Episodes Drawer */
+.drawer-ep-card {
+  display: flex; align-items: center; gap: 10px; padding: 8px;
+}
+.drawer-ep-thumb {
+  width: 84px; height: 48px; border-radius: 7px; flex: none;
+  aspect-ratio: 16 / 9;
+}
+.drawer-ep-thumb::before { font-size: 1.1rem; }
+.drawer-ep-meta { min-width: 0; flex: 1; }
+.drawer-ep-top { display: flex; align-items: center; gap: 5px; }
+.watching-pill {
+  background: var(--danger); color: #fff; font-size: 0.56rem; font-weight: 800;
+  padding: 2px 5px; border-radius: 4px; letter-spacing: 0.4px; flex: none;
+}
+
+/* Compact Pre-Buffer Dropdown + Inline Custom Combo Box */
+.prebuf-setting-row { align-items: center; }
+.mem-note-sub { font-size: 0.7rem !important; color: var(--accent) !important; margin-top: 4px !important; }
+.mem-pick.compact { width: auto; flex: none; align-items: flex-end; }
+.mem-pick.compact .cs { width: auto; min-width: 112px; }
+.prebuf-hidden-cs { position: absolute !important; width: 0 !important; height: 0 !important; overflow: hidden !important; opacity: 0 !important; pointer-events: none !important; }
+.prebuf-custom-combo { display: inline-flex; align-items: center; gap: 6px; }
+.prebuf-combo-box {
+  display: inline-flex; align-items: center; height: 38px;
+  background: #0b0e16; border: 1px solid var(--accent); border-radius: 10px; overflow: hidden;
+}
+.prebuf-combo-box input {
+  width: 52px; background: transparent; border: 0; outline: none;
+  color: #fff; font-size: 0.82rem; font-weight: 700; text-align: right; padding-left: 8px;
+  user-select: text;
+}
+.prebuf-unit { font-size: 0.74rem; font-weight: 700; color: var(--muted); padding: 0 6px 0 3px; }
+.prebuf-arrow-btn {
+  height: 100%; padding: 0 8px; background: rgba(255,255,255,0.04); border: 0;
+  border-left: 1px solid var(--line); color: var(--text-2); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.prebuf-arrow-btn:hover { color: #fff; background: rgba(255,255,255,0.08); }
+.prebuf-save-btn {
+  width: 38px; height: 38px; border-radius: 10px; border: 0;
+  background: var(--accent); color: #fff; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.prebuf-save-btn:active { transform: scale(0.94); }
+
+
+/* ===== v1.24.2: Lower Paused Info + YouTube Translucent Center Play Badge ===== */
+.paused-info-layer {
+  top: auto !important;
+  bottom: 84px !important;
+  left: 16px !important;
+}
+.player-wrapper:fullscreen .paused-info-layer,
+.player-wrapper:-webkit-full-screen .paused-info-layer,
+.player-wrapper.fake-fs .paused-info-layer,
+
+.player-wrapper.astra-fs .paused-info-layer {
+  top: auto !important;
+  bottom: 108px !important;
+  left: 28px !important;
+}
+
+/* YouTube-style translucent center Play icon when paused */
+.yt-center-pause-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.88);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(10, 14, 24, 0.52);
+  color: rgba(255, 255, 255, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px;
+  z-index: 17;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.2s ease, transform 0.2s var(--ease), background 0.15s ease;
+}
+.player-wrapper.is-paused-ui .yt-center-pause-badge {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+.yt-center-pause-badge:active {
+  transform: translate(-50%, -50%) scale(0.92);
+  background: rgba(10, 14, 24, 0.72);
+}
+.player-wrapper:fullscreen .yt-center-pause-badge,
+.player-wrapper:-webkit-full-screen .yt-center-pause-badge,
+.player-wrapper.fake-fs .yt-center-pause-badge,
+
+.player-wrapper.astra-fs .yt-center-pause-badge {
+  width: 74px;
+  height: 74px;
+}
+
+
+
+/* ===== v1.24.4: Keep Paused Info (Bottom-Left) + Center Play Button Visible When HUD Hides ===== */
+.paused-ch-time {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-text, #ffb27a);
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+}
+
+/* When HUD hides during pause: keep info card + center button + subtle vignette visible, drop info card right into bottom-left corner */
+.player-wrapper.is-paused-ui.hud-hidden .paused-info-layer {
+  opacity: 1 !important;
+  pointer-events: none !important;
+  bottom: 18px !important;
+  left: 18px !important;
+  transition: bottom 0.25s var(--ease), left 0.25s var(--ease);
+}
+.player-wrapper:fullscreen.is-paused-ui.hud-hidden .paused-info-layer,
+.player-wrapper:-webkit-full-screen.is-paused-ui.hud-hidden .paused-info-layer,
+.player-wrapper.fake-fs.is-paused-ui.hud-hidden .paused-info-layer,
+
+.player-wrapper.astra-fs.is-paused-ui.hud-hidden .paused-info-layer {
+  bottom: 24px !important;
+  left: 28px !important;
+}
+.player-wrapper.is-paused-ui.hud-hidden .yt-center-pause-badge {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+.player-wrapper.is-paused-ui.hud-hidden::before {
+  opacity: 1 !important;
+}
+
+
+/* ===== v1.25 Bordered Video Cards, Bottom & Side Lines, Folder Thumbnails, Hold Info Modal ===== */
+.bordered-media-card {
+  border: 1.5px solid rgba(148, 163, 184, 0.28) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.bordered-media-card:hover,
+.bordered-media-card.playing {
+  border-color: var(--accent) !important;
+}
+.bordered-media-card .q-thumb,
+.bordered-media-card .deck-thumb,
+.bordered-media-card .history-thumb {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+/* Text block with clean left side line & bottom divider */
+.media-card-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px 9px 11px;
+  border-left: 3px solid var(--accent);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  min-width: 0;
+  flex: 1;
+}
+.bordered-media-card.playing .media-card-body {
+  border-left-color: var(--mint);
+}
+.media-card-body .q-name {
+  padding: 0 !important;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.media-card-body .q-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+  color: #f8fafc;
+}
+.media-card-body .q-ep {
+  flex: none;
+  font-weight: 800;
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+.media-card-desc {
+  font-size: 0.67rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+/* Folder Explorer Video Card with Thumbnail */
+.explorer-video-card {
+  padding: 8px 10px !important;
+  gap: 10px !important;
+}
+.exp-vid-thumb {
+  width: 88px;
+  height: 50px;
+  border-radius: 7px;
+  flex: none;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+.exp-vid-thumb::before {
+  font-size: 1.1rem;
+}
+.exp-vid-body {
+  padding: 2px 0 2px 9px !important;
+  border-bottom: none !important;
+}
+
+/* Long-press Video Info Popup */
+.vid-info-dlg {
+  max-width: 390px !important;
+  padding: 16px !important;
+}
+.vid-info-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.vid-info-head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #fff;
+}
+.vid-info-tag {
+  color: var(--accent);
+  font-size: 0.84rem;
+  flex: none;
+}
+.vid-info-desc {
+  font-size: 0.76rem !important;
+  color: var(--mint) !important;
+  margin: 4px 0 10px !important;
+}
+.vid-info-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line-soft);
+  font-size: 0.75rem;
+  color: var(--text-2);
+  word-break: break-word;
+}
+.vid-info-grid b {
+  color: var(--muted);
+}

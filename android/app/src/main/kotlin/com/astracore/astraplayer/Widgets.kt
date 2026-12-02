@@ -38,7 +38,7 @@ object Wdg {
     fun clock(s: Long) = if (s >= 3600) "%d:%02d:%02d".format(s / 3600, s / 60 % 60, s % 60) else "%d:%02d".format(s / 60, s % 60)
 
     fun sub(e: JSONObject?): String {
-        if (e == null) return "Open Astra Player"
+        if (e == null) return "Open Phoenix Media"
         val t = e.optLong("time"); val d = e.optLong("dur")
         return if (d > 0) "${clock(t)} / ${clock(d)}  ·  ${maxOf(0, (d - t) / 60)} min left" else "Tap to resume"
     }

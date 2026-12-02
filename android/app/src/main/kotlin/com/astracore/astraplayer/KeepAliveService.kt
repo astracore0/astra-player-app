@@ -40,7 +40,7 @@ class KeepAliveService : Service() {
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val b = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(this, "astra_bg") else @Suppress("DEPRECATION") Notification.Builder(this)
-        return b.setSmallIcon(android.R.drawable.stat_notify_sync).setContentTitle("Astra Player")
+        return b.setSmallIcon(android.R.drawable.stat_notify_sync).setContentTitle("Phoenix Media")
             .setContentText(AiSubs.textNow().ifEmpty { "Running in the background" }).setOngoing(true).setContentIntent(open).build()
     }
 

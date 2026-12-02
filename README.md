@@ -1,6 +1,6 @@
 <div align="center">
 
-# Astra Player
+# Phoenix Media
 
 **A fast, good-looking video and anime player for Android, with AI subtitles that work offline.**
 
@@ -12,9 +12,9 @@
 
 ---
 
-## Why Astra Player
+## Why Phoenix Media
 
-Astra Player is built for people who keep a library of anime, series and videos on their phone. It plays almost any file, remembers where you stopped, and can create subtitles for videos that have none.
+Phoenix Media is built for people who keep a library of anime, series and videos on their phone. It plays almost any file, remembers where you stopped, and can create subtitles for videos that have none.
 
 ## Features
 
@@ -41,7 +41,7 @@ Astra Player is built for people who keep a library of anime, series and videos 
 
 ## Install
 
-1. Open the [Releases](https://github.com/astracore0/astra-player-app/releases) page and download the latest `.apk`.
+1. Open the [Releases](https://github.com/astracore0/phoenix-media/releases) page and download the latest `.apk`.
 2. Install it (Android asks you to allow installing from your browser or file manager).
 3. On first start allow **All files access** so the app can read your media folder.
 
@@ -75,3 +75,11 @@ The app is signed with a fixed key so new builds install over the old one. Every
 ## License
 
 MIT. See [LICENSE](LICENSE). Third party parts and their licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Code layout (Phoenix Media web UI)
+The web UI in `public/` is split into small files so each part is easy to find and edit. They load in the order listed in `index.html` (the order matters: later files use things defined in earlier ones).
+
+- `public/js/01-…17-*.js`: the former single `script.js`, one file per area (sync and state, sound engine, player menu and subtitles, picture and gestures, playback engine, player UI, library, navigation and search, skip/resolution/covers, screen fit and tasks, settings widgets, cast and pages, app info and stats, updates and details, extras, Chromecast, zoom/boost/replay/sleep).
+- `public/css/01-…11-*.css`: the former single `style.css`. Later files override earlier ones.
+- New feature = new numbered file, added to `index.html`.
+- On GitHub builds the files are minified automatically (about 25% smaller).
