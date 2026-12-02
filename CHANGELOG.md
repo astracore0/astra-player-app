@@ -4,6 +4,10 @@ Every version and what is new in it. Newest first.
 
 **Version names:** `2.10.38` is a stable release. `2.10.38-beta.1`, `2.10.38-alpha.1` and `2.10.38-experiment.1` are early builds. They are published on GitHub as pre-releases and the app only offers them if you pick that channel in Settings > App info > Updates.
 
+## 2.25.3 (app)
+- Smoother video: the picture now goes straight to the screen (like MX Player), which is lighter on weak phones, especially for 60 fps videos. It switches to the slower picture path only while a colour filter or pinch zoom is in use.
+- Fallback for every kind of video: if the phone cannot decode a video, Phoenix Media automatically tries the built-in FFmpeg decoder, and then the phone decoders only, instead of stopping with an error.
+
 ## 2.25.2 (app)
 - New orange theme: the app logo, app icon, buttons, bars and highlights are now orange. Blue and the other colours are still available in Settings > Theme colour.
 - The GitHub project is now called phoenix-media. Update checks and the release page use the new address; downloads are named phoenix-media-v<version>-<phone type>.apk.

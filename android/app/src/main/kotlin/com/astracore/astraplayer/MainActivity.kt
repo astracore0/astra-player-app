@@ -101,8 +101,9 @@ class MainActivity : Activity() {
         }
         rootView = FrameLayout(this)
         rootView.setBackgroundColor(Color.BLACK)
-        // A TextureView surface (not SurfaceView) so colour filters can be applied to the picture with a GPU colour matrix.
-        playerView = LayoutInflater.from(this).inflate(R.layout.player_view, rootView, false) as PlayerView
+        // Plain SurfaceView by default (like MX Player: frames go straight to the screen, lightest on weak phones).
+        // It switches to a TextureView only while a colour filter or zoom is active, because those need to touch the picture.
+        playerView = LayoutInflater.from(this).inflate(R.layout.player_view_surface, rootView, false) as PlayerView
         try { UpdateJob.schedule(this, getSharedPreferences("astra_upd", MODE_PRIVATE).getBoolean("off", false).not()) } catch (e: Exception) { }
         playerView.visibility = View.GONE   // shown only while a video plays, placed over the web page's player box
         rootView.addView(playerView, FrameLayout.LayoutParams(-1, -1))
@@ -393,6 +394,35 @@ class MainActivity : Activity() {
     private var decoderMode = "auto"
     private var decoderDirty = false
     private var autoFfFull = false
+    private var autoHwOnly = false       // last step of the fallback ladder: phone decoders only
+    private var fallbackStep = 0
+    private var texSurface = false
+    private var zoomOn = false
+    private var lastSubStyle: Runnable? = null
+    private fun filtersActive() = !(filt[0] == 100f && filt[1] == 100f && filt[2] == 100f && filt[3] == 0f && filt[4] == 0f)
+
+    /** Swap the video surface between SurfaceView (fast) and TextureView (needed for filters / zoom) without stopping playback. */
+    private fun swapSurface(texture: Boolean) {
+        if (texture == texSurface) return
+        val old = playerView
+        try {
+            val nv = LayoutInflater.from(this).inflate(if (texture) R.layout.player_view else R.layout.player_view_surface, rootView, false) as PlayerView
+            nv.layoutParams = old.layoutParams
+            nv.visibility = old.visibility
+            nv.translationX = old.translationX; nv.translationY = old.translationY
+            nv.resizeMode = old.resizeMode
+            nv.clipToOutline = old.clipToOutline; nv.outlineProvider = old.outlineProvider
+            val idx = rootView.indexOfChild(old)
+            rootView.addView(nv, idx)
+            val p = player
+            if (p != null) PlayerView.switchTargetView(p, old, nv) else old.player = null
+            rootView.removeView(old)
+            playerView = nv
+            texSurface = texture
+            nv.invalidateOutline()
+            lastSubStyle?.let { ui.post(it) }
+        } catch (e: Exception) { }
+    }
     @Volatile private var videoDecName = ""
     @Volatile private var dropBad = 0
 
@@ -413,10 +443,10 @@ class MainActivity : Activity() {
         player?.let { return it }
         // Hardware decoders first; the bundled FFmpeg takes over when the phone's chip can't decode the stream (e.g. 10-bit HEVC).
         // "sw" = FFmpeg for video and audio. In auto mode we switch to that too once FFmpeg had to take over the video (autoFfFull).
-        val ffFirst = decoderMode == "sw" || (decoderMode == "auto" && autoFfFull)
+        val ffFirst = decoderMode == "sw" || (decoderMode == "auto" && autoFfFull && !autoHwOnly)
         val rf = AstraRenderersFactory(this, audioDelay, channelMode)
             .setExtensionRendererMode(when {
-                decoderMode == "hw" -> DefaultRenderersFactory.EXTENSION_RENDERER_MODE_OFF   // phone decoders only
+                decoderMode == "hw" || autoHwOnly -> DefaultRenderersFactory.EXTENSION_RENDERER_MODE_OFF   // phone decoders only
                 ffFirst -> DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER            // FFmpeg first (video + audio)
                 else -> DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON                   // phone first, FFmpeg when the chip can't
             })
@@ -467,7 +497,20 @@ class MainActivity : Activity() {
             override fun onAudioSessionIdChanged(audioSessionId: Int) { audioFx.attach(audioSessionId) }
             override fun onTracksChanged(tracks: Tracks) { selectAudio(pendingAudio); if (pendingText >= 0) selectText(pendingText) }
             override fun onVideoSizeChanged(v: androidx.media3.common.VideoSize) { evt("resize") }
-            override fun onPlayerError(e: androidx.media3.common.PlaybackException) { evt("error", e.errorCodeName + ": " + (e.cause?.message ?: e.message ?: "")) }
+            override fun onPlayerError(e: androidx.media3.common.PlaybackException) {
+                // Fallback ladder for any kind of video: phone decoder -> FFmpeg (video + audio) -> phone decoders only. Each step once per video.
+                val c = e.errorCode
+                val decodeFail = c == androidx.media3.common.PlaybackException.ERROR_CODE_DECODER_INIT_FAILED ||
+                    c == androidx.media3.common.PlaybackException.ERROR_CODE_DECODING_FAILED ||
+                    c == androidx.media3.common.PlaybackException.ERROR_CODE_DECODING_FORMAT_EXCEEDS_CAPABILITIES ||
+                    c == androidx.media3.common.PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED
+                if (decodeFail && decoderMode == "auto" && fallbackStep < 2) {
+                    fallbackStep++
+                    ui.post { if (!autoFfFull) restartWithFfmpeg() else { autoHwOnly = true; restartWithFfmpeg() } }
+                    return
+                }
+                evt("error", e.errorCodeName + ": " + (e.cause?.message ?: e.message ?: ""))
+            }
         })
         playerView.player = p
         player = p
@@ -500,6 +543,7 @@ class MainActivity : Activity() {
 
     // CSS-like brightness / contrast / saturation / hue / sepia, as one colour matrix on the video layer.
     private fun applyFilters() {
+        swapSurface(filtersActive() || zoomOn)
         val tv = playerView.videoSurfaceView as? TextureView ?: return
         val b = filt[0] / 100f
         val c = filt[1] / 100f
@@ -634,7 +678,7 @@ class MainActivity : Activity() {
             ui.post {
                 val f = api.resolve(file)
                 if (f == null) { evt("error"); return@post }
-                if (autoFfFull) { autoFfFull = false; decoderDirty = true }   // each new video starts with the phone decoders again
+                if (autoFfFull || autoHwOnly || fallbackStep > 0) { autoFfFull = false; autoHwOnly = false; fallbackStep = 0; decoderDirty = true }   // each new video starts with the phone decoders again
                 if (decoderDirty) { decoderDirty = false; player?.release(); player = null }   // new decoder choice: rebuild the player for this video
                 val p = ensurePlayer()
                 metaSent = false
@@ -749,9 +793,9 @@ class MainActivity : Activity() {
         }
         /** Style for embedded (native) subtitles: size in sp-ish fraction, colours as #rrggbb, bg opacity 0-100, edge: 0 none 1 outline 2 shadow. */
         @JavascriptInterface fun subStyle(size: Double, color: String, bg: String, bgOp: Int, edge: Int, edgeColor: String, bold: Boolean, bottom: Double) {
-            ui.post {
+            val run = Runnable {
                 try {
-                    val sv = playerView.subtitleView ?: return@post
+                    val sv = playerView.subtitleView ?: return@Runnable
                     fun col(h: String, d: Int) = try { Color.parseColor(h) } catch (e: Exception) { d }
                     val bgc = if (bgOp <= 0) Color.TRANSPARENT else (col(bg, Color.BLACK) and 0x00FFFFFF) or ((bgOp.coerceIn(0, 100) * 255 / 100) shl 24)
                     sv.setApplyEmbeddedStyles(false); sv.setApplyEmbeddedFontSizes(false)
@@ -762,6 +806,7 @@ class MainActivity : Activity() {
                     sv.setBottomPaddingFraction((0.08 + bottom / 100.0).toFloat().coerceIn(0f, 0.8f))
                 } catch (e: Exception) { }
             }
+            lastSubStyle = run; ui.post(run)
         }
         @JavascriptInterface fun resume() { ui.post { player?.playWhenReady = true } }
         @JavascriptInterface fun pause() { ui.post { player?.playWhenReady = false } }
@@ -772,6 +817,8 @@ class MainActivity : Activity() {
         @JavascriptInterface fun boost(pct: Int) { ui.post { audioFx.setBoost(pct.coerceIn(0, 100) * 15) } }   // 0-100% -> up to +15 dB
         @JavascriptInterface fun zoom(s: Double, tx: Double, ty: Double) {
             ui.post {
+                zoomOn = s > 1.01
+                applyFilters()   // zoom needs the TextureView; this swaps to it (and back to the fast SurfaceView at 1x)
                 val v = playerView.videoSurfaceView ?: return@post
                 val d = resources.displayMetrics.density * curScale
                 v.scaleX = s.toFloat(); v.scaleY = s.toFloat()
