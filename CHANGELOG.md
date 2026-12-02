@@ -4,6 +4,10 @@ Every version and what is new in it. Newest first.
 
 **Version names:** `2.10.38` is a stable release. `2.10.38-beta.1`, `2.10.38-alpha.1` and `2.10.38-experiment.1` are early builds. They are published on GitHub as pre-releases and the app only offers them if you pick that channel in Settings > App info > Updates.
 
+## 2.25.6 (app)
+- New app logo: a phoenix replaces the old "A" (app icon, top bar and loading screen).
+- Downloads are now named phoenix-media-v<version>.apk everywhere (GitHub builds, releases and the update script). The last "Astra" names in the app text were changed to Phoenix Media.
+
 ## 2.25.5 (app)
 - Fixed a cause of very low frame rate (about 7 fps) on 60 fps videos: when some frames dropped, the app switched the video to the slower software decoder by itself. It now keeps using the phone's own decoder and only uses the software decoder when the phone cannot decode the video at all.
 

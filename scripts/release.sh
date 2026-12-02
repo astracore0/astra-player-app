@@ -22,7 +22,7 @@ gh run watch "$RUN" --exit-status || { echo "Build failed. Log: gh run view $RUN
 if ! gh release view "v$V" >/dev/null 2>&1; then
   echo "Publishing the release from here..."
   rm -rf dist && mkdir -p dist
-  gh run download "$RUN" -n astra-player-apk-all -D dist
+  gh run download "$RUN" -n phoenix-media-apk-all -D dist
   P=${PREV#v}
   if [ -n "$P" ] && grep -q "^## $P " CHANGELOG.md; then
     { echo "Everything new since $P:"; echo; awk -v p="$P" '$0 ~ "^## "p" " {exit} {print}' CHANGELOG.md | awk '/^## /{f=1} f'; } > /tmp/notes.md

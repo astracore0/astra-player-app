@@ -699,7 +699,7 @@ const _lite = $('prefLite'); if (_lite) _lite.addEventListener('change', applyLi
 
     const fileName = (activeVideoPath || "").split("/").pop() || "";
     const { title, tag } = formatCardHeader(fileName);
-    const seriesName = (curSeriesName() || title || "ASTRA PLAYER").toUpperCase();
+    const seriesName = (curSeriesName() || title || "PHOENIX MEDIA").toUpperCase();
 
     if ($("pausedSeriesBadge")) $("pausedSeriesBadge").textContent = seriesName;
     if ($("pausedAnimeTitle")) $("pausedAnimeTitle").textContent = tag ? (title + " · " + tag) : title;

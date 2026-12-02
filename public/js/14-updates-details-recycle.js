@@ -92,8 +92,8 @@
     const nat = !!N();
     const dm = { auto: 'Auto', hw: 'Phone chip only', sw: 'FFmpeg first' }[prefs.decoder] || 'Auto';
     let h = '<div class="ps-sec">What it is</div><p class="ps-p">' + (nat
-      ? 'Astra plays video with its own native player (Media3 ExoPlayer). It uses your phone\'s hardware video decoder first and the built-in FFmpeg software decoders when the chip cannot play a stream, for example 10-bit HEVC.'
-      : 'This is the browser player. Videos your browser cannot play are converted on the fly by the Astra server.') + '</p>';
+      ? 'Phoenix Media plays video with its own native player (Media3 ExoPlayer). It uses your phone\'s hardware video decoder first and the built-in FFmpeg software decoders when the chip cannot play a stream, for example 10-bit HEVC.'
+      : 'This is the browser player. Videos your browser cannot play are converted on the fly by the Phoenix Media server.') + '</p>';
     h += '<div class="ps-sec">Right now</div>';
     h += row('Player', nat ? 'Native (Media3)' : 'Browser + server');
     h += row('Decoder mode', dm);

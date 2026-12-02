@@ -53,18 +53,18 @@ jobs:
           build_one armeabi-v7a arm32
           build_one arm64-v8a arm64
           build_one all universal
-      - name: Single file for the phone-side update script (the 32-bit build, same name as before)
+      - name: Single file for the phone-side update script (the 32-bit build)
         run: |
           V=$(grep -m1 versionName android/app/build.gradle.kts | sed -E 's/.*"([^"]+)".*/\1/')
           mkdir -p single
-          cp "dist/phoenix-media-v$V-arm32.apk" "single/astra-player-app-v$V.apk"
+          cp "dist/phoenix-media-v$V-arm32.apk" "single/phoenix-media-v$V.apk"
       - uses: actions/upload-artifact@v6
         with:
-          name: astra-player-apk
+          name: phoenix-media-apk
           path: single/*.apk
       - uses: actions/upload-artifact@v6
         with:
-          name: astra-player-apk-all
+          name: phoenix-media-apk-all
           path: dist/*.apk
       - name: Publish release (only when started by hand with release=true)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.release }}
