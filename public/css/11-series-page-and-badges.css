@@ -459,3 +459,10 @@ html[data-accent="blue"] { --accent: #4d8dff; --accent-press: #3a76e6; --accent-
 /* Phoenix Media (app): no live blur over the video. Blurring a playing 60 fps picture every frame is very heavy on weak GPUs and made frames drop. */
 html.astra-native *, html.astra-native *::before, html.astra-native *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 html.astra-native .ps-sheet, html.astra-native .settings-modal { background-color: rgba(8, 12, 20, .78) !important; }
+
+/* Native player controls are on: hide the web HUD (they replace it) */
+html.astra-nc #touchZonesContainer,
+html.astra-nc #topOverlay,
+html.astra-nc #bottomOverlay,
+html.astra-nc #manualCenterPlay,
+html.astra-nc #pausedInfoLayer { display: none !important; }

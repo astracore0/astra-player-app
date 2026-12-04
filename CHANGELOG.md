@@ -4,6 +4,15 @@ Every version and what is new in it. Newest first.
 
 **Version names:** `2.10.38` is a stable release. `2.10.38-beta.1`, `2.10.38-alpha.1` and `2.10.38-experiment.1` are early builds. They are published on GitHub as pre-releases and the app only offers them if you pick that channel in Settings > App info > Updates.
 
+## 2.25.8 (app)
+- Settings: General, Player and Customize now open as native pages (switches and choice lists are real Android views). Other sections still open the web page.
+- New code layout: each native screen is its own file and is loaded only when opened (android/.../screens/).
+
+## 2.25.7 (app)
+- Native player controls: buttons, seekbar, speed, fit/fill, lock, brightness/volume and seek gestures are now real Android views (not web), shown in fullscreen.
+- Double tap left/right = -10s/+10s. Left half drag = brightness, right half drag = volume; the bar shows on the opposite side.
+- "..." opens the full settings sheet; controls come back when it closes.
+
 ## 2.25.6 (app)
 - New app logo: a phoenix replaces the old "A" (app icon, top bar and loading screen).
 - Downloads are now named phoenix-media-v<version>.apk everywhere (GitHub builds, releases and the update script). The last "Astra" names in the app text were changed to Phoenix Media.

@@ -53,6 +53,8 @@ class MainActivity : Activity() {
     private lateinit var api: Api
     private var player: ExoPlayer? = null
     private lateinit var rootView: FrameLayout
+    private lateinit var nc: NativeControls
+    private lateinit var screens: com.astracore.astraplayer.screens.ScreenHost
     private lateinit var prefs: SharedPreferences
     private var uiScale = 1f
     @Volatile private var fsLock = false                      // fullscreen player: always 100%, whatever the UI size setting says
@@ -111,6 +113,21 @@ class MainActivity : Activity() {
         web = WebView(this)
         web.setBackgroundColor(Color.TRANSPARENT)
         rootView.addView(web, FrameLayout.LayoutParams(-1, -1))
+        nc = NativeControls(this, { player }, object : NativeControls.Callbacks {
+            override fun prev() = js("window.astraNc&&astraNc.prev()")
+            override fun next() = js("window.astraNc&&astraNc.next()")
+            override fun back() = js("window.astraNc&&astraNc.back()")
+            override fun menu() { nc.suspend(); js("window.astraNc&&astraNc.menu()") }
+            override fun fit(zoom: Boolean) { playerView.resizeMode = if (zoom) AspectRatioFrameLayout.RESIZE_MODE_ZOOM else AspectRatioFrameLayout.RESIZE_MODE_FIT }
+            override fun title(done: (String) -> Unit) { ui.post { web.evaluateJavascript("(window.astraNc?astraNc.title():'')") { r -> done(try { org.json.JSONTokener(r ?: "\"\"").nextValue().toString() } catch (e: Exception) { "" }) } } }
+        })
+        rootView.addView(nc, FrameLayout.LayoutParams(-1, -1))   // above the WebView; only visible in fullscreen
+        val screenBox = FrameLayout(this); screenBox.visibility = View.GONE
+        screenBox.isClickable = true
+        rootView.addView(screenBox, FrameLayout.LayoutParams(-1, -1))
+        screens = com.astracore.astraplayer.screens.ScreenHost(this, screenBox) { code, done ->
+            ui.post { web.evaluateJavascript(code) { r -> done(r ?: "null") } }
+        }
         setContentView(rootView)
         // System bars: shown (and the page padded clear of them) in normal use, hidden only while the player is fullscreen.
         androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -316,6 +333,7 @@ class MainActivity : Activity() {
     /** Back goes to the page first (close menus, step back through settings and views, leave fullscreen); only when nothing is left it sends the app to the background instead of closing it. */
     @Suppress("DEPRECATION")
     override fun onBackPressed() {
+        if (screens.isOpen()) { screens.close(); return }
         web.evaluateJavascript("(function(){try{return window.astraBack?astraBack():false}catch(e){return false}})()") { r ->
             if (r != "true") moveTaskToBack(true)
         }
@@ -727,7 +745,21 @@ class MainActivity : Activity() {
         @JavascriptInterface fun fit(zoom: Boolean) {
             ui.post { playerView.resizeMode = if (zoom) AspectRatioFrameLayout.RESIZE_MODE_ZOOM else AspectRatioFrameLayout.RESIZE_MODE_FIT }
         }
-        @JavascriptInterface fun playerFs(on: Boolean) { fsLock = on; ui.post { hideBars(); placeVideo(); playerView.invalidateOutline() } }
+        @JavascriptInterface fun playerFs(on: Boolean) {
+            fsLock = on
+            ui.post {
+                hideBars(); placeVideo(); playerView.invalidateOutline()
+                web.evaluateJavascript("document.documentElement.classList.toggle('astra-nc',$on)", null)
+                if (on) nc.open() else nc.close()
+            }
+        }
+        /** Opens a native page if one exists for [name]; returns false so the web page handles it otherwise. */
+        @JavascriptInterface fun openScreen(name: String): Boolean {
+            if (!screens.has(name)) return false
+            ui.post { screens.open(name) }
+            return true
+        }
+        @JavascriptInterface fun ncResume() { ui.post { if (fsLock) nc.resumeFromMenu() } }
         @JavascriptInterface fun viewportWidth(): String = viewportCssWidth().toString()
         @JavascriptInterface fun getUiScale(): Int = (uiScale * 100).toInt()
         @JavascriptInterface fun uiScale(pct: Int) {
