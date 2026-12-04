@@ -1,5 +1,5 @@
 {
-  "name": "astra-player",
+  "name": "phoenix-media",
   "version": "2.10.23",
   "description": "Self-hosted anime/video player for your own files: Node + ffmpeg server, phone-friendly web UI, live 10-bit/HEVC conversion with a disk cache",
   "main": "server.js",
@@ -11,7 +11,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/astracore0/astra-player.git"
+    "url": "git+https://github.com/astracore0/phoenix-media.git"
   },
   "keywords": [
     "video-player",

@@ -1,4 +1,4 @@
-package com.astracore.astraplayer
+package com.astracore.phoenixmedia
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -14,7 +14,7 @@ import java.util.Calendar
 
 /** Shared helpers for all home screen widgets. */
 object Wdg {
-    private const val ACTION = "com.astracore.astraplayer.GO"
+    private const val ACTION = "com.astracore.phoenixmedia.GO"
     private var lastRefresh = 0L
 
     fun go(ctx: Context, code: Int, where: String): PendingIntent {

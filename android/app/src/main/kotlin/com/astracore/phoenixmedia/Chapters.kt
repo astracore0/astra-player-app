@@ -1,4 +1,4 @@
-package com.astracore.astraplayer
+package com.astracore.phoenixmedia
 
 import org.json.JSONArray
 import org.json.JSONObject

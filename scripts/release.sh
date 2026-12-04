@@ -9,7 +9,7 @@ PREV=$(gh release list --exclude-drafts --limit 1 --json tagName --jq '.[0].tagN
 echo "Version now : $V"; echo "Last release: ${PREV:-none}"
 if [ "v$V" = "$PREV" ]; then echo "v$V is already released. Bump the version first."; exit 1; fi
 
-if [ -n "$(git status --porcelain)" ]; then git add -A; git commit -qm "Astra Player $V"; fi
+if [ -n "$(git status --porcelain)" ]; then git add -A; git commit -qm "Phoenix Media $V"; fi
 git push -q origin "$BR"
 
 echo "Building v$V on GitHub (a few minutes)..."
@@ -29,9 +29,9 @@ if ! gh release view "v$V" >/dev/null 2>&1; then
   else
     awk -v v="$V" '$0 ~ "^## "v" " {f=1; next} /^## / {f=0} f' CHANGELOG.md > /tmp/notes.md
   fi
-  [ -s /tmp/notes.md ] || echo "Astra Player $V" > /tmp/notes.md
+  [ -s /tmp/notes.md ] || echo "Phoenix Media $V" > /tmp/notes.md
   PRE=""; CH="Stable"
   case "$V" in *experiment*|*exp*) PRE="--prerelease"; CH="Experimental";; *alpha*) PRE="--prerelease"; CH="Alpha";; *beta*|*rc*) PRE="--prerelease"; CH="Beta";; esac
-  gh release create "v$V" dist/*.apk --title "Astra Player $V ($CH)" --notes-file /tmp/notes.md --target "$(git rev-parse HEAD)" $PRE
+  gh release create "v$V" dist/*.apk --title "Phoenix Media $V ($CH)" --notes-file /tmp/notes.md --target "$(git rev-parse HEAD)" $PRE
 fi
 echo "Released: $(gh release view "v$V" --json url --jq .url)"

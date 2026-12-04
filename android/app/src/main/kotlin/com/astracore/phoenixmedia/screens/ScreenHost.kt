@@ -1,4 +1,4 @@
-package com.astracore.astraplayer.screens
+package com.astracore.phoenixmedia.screens
 
 import android.app.Activity
 import android.view.View

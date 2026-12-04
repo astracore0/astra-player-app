@@ -154,7 +154,7 @@ function initPrefsPanel() {
   /* backup & restore */
   const bkJson = async () => {
     const [h, p, sb] = await Promise.all([fetch('/api/history').then((r) => r.json()), fetch('/api/profile').then((r) => r.json()), fetch('/api/backup/subs').then((r) => r.ok ? r.json() : {}).catch(() => ({}))]);
-    return JSON.stringify({ app: 'astra-player', version: 2, at: new Date().toISOString(), history: h, profile: p.keys || {}, watch: wlogGet(), subs: sb });
+    return JSON.stringify({ app: 'phoenix-media', version: 2, at: new Date().toISOString(), history: h, profile: p.keys || {}, watch: wlogGet(), subs: sb });
   };
   const bkStamp = () => { const d = new Date(); const z = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}`; };
   async function doBackup(silent) {
@@ -193,7 +193,7 @@ function initPrefsPanel() {
     } catch (e) { box.innerHTML = ''; }
   }
   async function restoreFrom(d) {
-    if (!d || d.app !== 'astra-player') return showToast('That is not an Astra backup', 3000, 'err');
+    if (!d || (d.app !== 'phoenix-media' && d.app !== 'astra-player')) return showToast('That is not a Phoenix Media backup', 3000, 'err');
     const n = Object.keys(d.history || {}).length;
     if (!(await astraConfirm('Restore ' + n + ' history entries, your settings and subtitles? Newer local history is kept.'))) return;
     try {

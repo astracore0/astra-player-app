@@ -4,5 +4,5 @@ pluginManagement {
 dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
-rootProject.name = "AstraPlayer"
+rootProject.name = "PhoenixMedia"
 include(":app")

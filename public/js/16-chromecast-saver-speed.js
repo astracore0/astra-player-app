@@ -232,6 +232,6 @@
     if (!activeVideoPath) { showToast('Play a video first', 1600); return; }
     let name = '';
     try { name = N() && N().screenshot ? N().screenshot(absoluteTime()) : ''; } catch (e) {}
-    showToast(name ? 'Saved to Pictures / AstraPlayer' : 'Could not save the frame', 2200, name ? 'ok' : 'err');
+    showToast(name ? 'Saved to Pictures / PhoenixMedia' : 'Could not save the frame', 2200, name ? 'ok' : 'err');
   };
 })();

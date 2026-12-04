@@ -1,15 +1,15 @@
-package com.astracore.astraplayer
+package com.astracore.phoenixmedia
 
 import android.content.Context
 import java.io.File
 
 /**
  * Where the app keeps its files. Everything lives in the app's own folder on the shared storage, so it can be seen,
- * tracked and copied for a backup:   Android/data/com.astracore.astraplayer/files/
+ * tracked and copied for a backup:   Android/data/com.astracore.phoenixmedia/files/
  *   data/       history, profile, settings (json)
  *   subtitles/  AI subtitles that were made (.vtt) + index
  *   models/     offline speech models that were downloaded
- * and the thumbnail cache in   Android/data/com.astracore.astraplayer/cache/thumbs
+ * and the thumbnail cache in   Android/data/com.astracore.phoenixmedia/cache/thumbs
  * (Android removes this folder when the app is uninstalled; the Backup button in Settings > Storage saves to Downloads.)
  */
 object Storage {

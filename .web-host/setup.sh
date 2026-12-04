@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Astra Player setup: Termux (Android), Linux (Debian/Ubuntu, Fedora, Arch, Alpine), GitHub Codespaces, macOS, WSL.
+# Phoenix Media setup: Termux (Android), Linux (Debian/Ubuntu, Fedora, Arch, Alpine), GitHub Codespaces, macOS, WSL.
 #
 #   bash setup.sh                     full setup: Node, ffmpeg, app, whisper.cpp + models (AI subtitles)
 #   bash setup.sh --no-whisper        skip whisper.cpp (no AI subtitles, much faster)
@@ -7,17 +7,17 @@
 #   bash setup.sh --port 3000         remember the port (written to start.sh)
 #   bash setup.sh --dry-run           show what would be done, change nothing
 #   bash setup.sh --update            git pull the app first (when run inside the repo)
-#   bash setup.sh --dir ~/astra       where to clone the app (default ~/astra-player)
+#   bash setup.sh --dir ~/phoenix       where to clone the app (default ~/phoenix-media)
 #   bash setup.sh --branch NAME       branch to clone (default main)
 #   bash setup.sh --help
 #
 # One line, nothing downloaded first (clones the repo for you):
-#   curl -fsSL https://raw.githubusercontent.com/astracore0/astra-player/main/setup.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/astracore0/phoenix-media/main/setup.sh | bash
 #   (Termux: pkg install -y curl git first)
 set -u
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || pwd)"
-REPO="https://github.com/astracore0/astra-player.git"; BRANCH="main"; TARGET=""; UPDATE=0
+REPO="https://github.com/astracore0/phoenix-media.git"; BRANCH="main"; TARGET=""; UPDATE=0
 WHISPER=1; MEDIA=""; PORT="3000"; DRY=0; WHISPER_MODEL="base"
 
 say()  { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
@@ -128,8 +128,8 @@ fi
 # ---------------------------------------------------------------- get the app (clone / update)
 # Run from a downloaded setup.sh alone (or piped from curl) there is no app next to it: clone the repo.
 if [ ! -f "$DIR/server.js" ] || [ ! -f "$DIR/package.json" ]; then
-  TARGET="${TARGET:-$HOME/astra-player}"
-  say "Getting Astra Player from $REPO ($BRANCH) into $TARGET"
+  TARGET="${TARGET:-$HOME/phoenix-media}"
+  say "Getting Phoenix Media from $REPO ($BRANCH) into $TARGET"
   if [ -d "$TARGET/.git" ]; then
     run git -C "$TARGET" pull --ff-only || warn "could not update $TARGET (local changes?)"
   else

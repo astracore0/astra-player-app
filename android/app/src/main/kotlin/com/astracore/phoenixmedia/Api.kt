@@ -1,4 +1,4 @@
-package com.astracore.astraplayer
+package com.astracore.phoenixmedia
 
 import android.app.ActivityManager
 import android.content.Context

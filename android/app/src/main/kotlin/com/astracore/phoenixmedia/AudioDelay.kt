@@ -1,4 +1,4 @@
-package com.astracore.astraplayer
+package com.astracore.phoenixmedia
 
 import android.content.Context
 import androidx.media3.common.audio.AudioProcessor

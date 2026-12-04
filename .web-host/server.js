@@ -3186,7 +3186,7 @@ async function queryAnimeArtwork(clean, qRes) {
   try {
     const url = `https://api.jikan.moe/v4/anime?q=${encodeURIComponent(clean)}&limit=5`;
     const r = await fetch(url, {
-      headers: { "User-Agent": "AstraPlayer/1.26 (Android; Termux)", "Accept": "application/json" },
+      headers: { "User-Agent": "PhoenixMedia/1.26 (Android; Termux)", "Accept": "application/json" },
       signal: AbortSignal.timeout(12000)
     });
     if (r.ok) {

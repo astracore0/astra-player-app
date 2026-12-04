@@ -4,7 +4,7 @@
 
 extern "C" {
 
-JNIEXPORT jlong JNICALL Java_com_astracore_astraplayer_WhisperEngine_nInit(JNIEnv *env, jobject, jstring path) {
+JNIEXPORT jlong JNICALL Java_com_astracore_phoenixmedia_WhisperEngine_nInit(JNIEnv *env, jobject, jstring path) {
     const char *p = env->GetStringUTFChars(path, nullptr);
     struct whisper_context_params cp = whisper_context_default_params();
     cp.use_gpu = false;
@@ -13,12 +13,12 @@ JNIEXPORT jlong JNICALL Java_com_astracore_astraplayer_WhisperEngine_nInit(JNIEn
     return (jlong) ctx;
 }
 
-JNIEXPORT void JNICALL Java_com_astracore_astraplayer_WhisperEngine_nFree(JNIEnv *, jobject, jlong c) {
+JNIEXPORT void JNICALL Java_com_astracore_phoenixmedia_WhisperEngine_nFree(JNIEnv *, jobject, jlong c) {
     if (c != 0) whisper_free((struct whisper_context *) c);
 }
 
 // Returns "t0<TAB>t1<TAB>text" lines (times in 1/100 s) as UTF-8 bytes.
-JNIEXPORT jbyteArray JNICALL Java_com_astracore_astraplayer_WhisperEngine_nRun(JNIEnv *env, jobject, jlong c, jfloatArray pcm, jstring lang, jboolean translate, jint threads) {
+JNIEXPORT jbyteArray JNICALL Java_com_astracore_phoenixmedia_WhisperEngine_nRun(JNIEnv *env, jobject, jlong c, jfloatArray pcm, jstring lang, jboolean translate, jint threads) {
     struct whisper_context *ctx = (struct whisper_context *) c;
     jsize n = env->GetArrayLength(pcm);
     jfloat *data = env->GetFloatArrayElements(pcm, nullptr);

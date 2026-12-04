@@ -24,7 +24,7 @@
         android:allowBackup="true"
         android:usesCleartextTraffic="true"
         android:largeHeap="true">
-        <meta-data android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME" android:value="com.astracore.astraplayer.CastOpts" />
+        <meta-data android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME" android:value="com.astracore.phoenixmedia.CastOpts" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

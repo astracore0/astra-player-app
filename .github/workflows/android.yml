@@ -80,7 +80,7 @@ jobs:
           else
             awk -v v="$V" '$0 ~ "^## "v" " {f=1; next} /^## / {f=0} f' CHANGELOG.md > notes.md || true
           fi
-          [ -s notes.md ] || echo "Astra Player $V" > notes.md
+          [ -s notes.md ] || echo "Phoenix Media $V" > notes.md
           # 2.10.38 = stable. 2.10.38-beta.1 / -alpha.1 / -experiment.1 are published as pre-releases (shown only to people on that update channel)
           PRE=""; CH="Stable"
           case "$V" in
@@ -91,5 +91,5 @@ jobs:
           if gh release view "v$V" >/dev/null 2>&1; then
             gh release upload "v$V" dist/*.apk --clobber
           else
-            gh release create "v$V" dist/*.apk --title "Astra Player $V ($CH)" --notes-file notes.md --target "$GITHUB_SHA" $PRE
+            gh release create "v$V" dist/*.apk --title "Phoenix Media $V ($CH)" --notes-file notes.md --target "$GITHUB_SHA" $PRE
           fi

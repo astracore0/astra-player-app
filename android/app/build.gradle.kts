@@ -6,15 +6,15 @@ plugins {
 val withWhisper = project.hasProperty("withWhisper") && file("src/main/cpp/whisper.cpp/CMakeLists.txt").exists()
 
 android {
-    namespace = "com.astracore.astraplayer"
+    namespace = "com.astracore.phoenixmedia"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.astracore.astraplayer"
+        applicationId = "com.astracore.phoenixmedia"
         minSdk = 24
         targetSdk = 34
-        versionCode = 2253
-        versionName = "2.25.8"
+        versionCode = 2254
+        versionName = "2.25.9"
         ndk { val only = (project.findProperty("onlyAbi") as String?)?.takeIf { it.isNotBlank() }; if (only != null) abiFilters += listOf(only) else abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 

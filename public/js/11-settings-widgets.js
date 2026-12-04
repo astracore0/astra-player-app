@@ -75,7 +75,7 @@ function vttToSrtClient(v) {
 function appFolder(kind) {
   let n = 'Phoenix Media';
   try { n = localStorage.getItem('astra_appname') || n; } catch (e) {}
-  n = n.replace(/[^A-Za-z0-9]+/g, '') || 'AstraPlayer';
+  n = n.replace(/[^A-Za-z0-9]+/g, '') || 'PhoenixMedia';
   return n + '-' + kind;
 }
 const subDownload = async () => {

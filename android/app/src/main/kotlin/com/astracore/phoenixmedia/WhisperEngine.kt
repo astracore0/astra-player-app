@@ -1,4 +1,4 @@
-package com.astracore.astraplayer
+package com.astracore.phoenixmedia
 
 /** whisper.cpp through JNI. The native library is only present in builds where it could be compiled; otherwise `available` is false. */
 object WhisperEngine {

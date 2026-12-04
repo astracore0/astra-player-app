@@ -1,4 +1,4 @@
-package com.astracore.astraplayer
+package com.astracore.phoenixmedia
 
 import android.content.Context
 import org.json.JSONArray
@@ -16,7 +16,7 @@ import java.security.MessageDigest
  * really looks like the one asked for, so a movie never gets some random anime's cover.
  */
 object Artwork {
-    private const val UA = "AstraPlayer/2 (Android media player)"
+    private const val UA = "PhoenixMedia/2 (Android media player)"
     private fun dir(ctx: Context) = File(ctx.externalCacheDir ?: ctx.cacheDir, "online_meta").also { it.mkdirs() }
     fun cacheDir(ctx: Context): File = dir(ctx)
     private fun sha(s: String) = MessageDigest.getInstance("SHA-1").digest(s.toByteArray()).joinToString("") { "%02x".format(it) }.take(20)

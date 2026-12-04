@@ -1,4 +1,4 @@
-package com.astracore.astraplayer
+package com.astracore.phoenixmedia
 
 import android.Manifest
 import android.app.Activity
@@ -54,7 +54,7 @@ class MainActivity : Activity() {
     private var player: ExoPlayer? = null
     private lateinit var rootView: FrameLayout
     private lateinit var nc: NativeControls
-    private lateinit var screens: com.astracore.astraplayer.screens.ScreenHost
+    private lateinit var screens: com.astracore.phoenixmedia.screens.ScreenHost
     private lateinit var prefs: SharedPreferences
     private var uiScale = 1f
     @Volatile private var fsLock = false                      // fullscreen player: always 100%, whatever the UI size setting says
@@ -125,7 +125,7 @@ class MainActivity : Activity() {
         val screenBox = FrameLayout(this); screenBox.visibility = View.GONE
         screenBox.isClickable = true
         rootView.addView(screenBox, FrameLayout.LayoutParams(-1, -1))
-        screens = com.astracore.astraplayer.screens.ScreenHost(this, screenBox) { code, done ->
+        screens = com.astracore.phoenixmedia.screens.ScreenHost(this, screenBox) { code, done ->
             ui.post { web.evaluateJavascript(code) { r -> done(r ?: "null") } }
         }
         setContentView(rootView)
@@ -655,7 +655,7 @@ class MainActivity : Activity() {
             ui.post {
                 try {
                     if (!androidx.core.content.pm.ShortcutManagerCompat.isRequestPinShortcutSupported(this@MainActivity)) { toast("Your launcher does not support adding icons from apps"); return@post }
-                    val i = Intent(this@MainActivity, MainActivity::class.java).setAction("com.astracore.astraplayer.GO").putExtra("go", go)
+                    val i = Intent(this@MainActivity, MainActivity::class.java).setAction("com.astracore.phoenixmedia.GO").putExtra("go", go)
                     val sc = androidx.core.content.pm.ShortcutInfoCompat.Builder(this@MainActivity, "astra-go-" + go)
                         .setShortLabel(label).setLongLabel(label)
                         .setIcon(androidx.core.graphics.drawable.IconCompat.createWithResource(this@MainActivity, R.mipmap.ic_launcher))
@@ -770,10 +770,10 @@ class MainActivity : Activity() {
                 applyUiScale()
             }
         }
-        /** Saves a text file into Download/<folder>/ (for example Download/AstraPlayer-subtitles/). Returns the short path, or "" on failure. */
+        /** Saves a text file into Download/<folder>/ (for example Download/PhoenixMedia-subtitles/). Returns the short path, or "" on failure. */
         @JavascriptInterface fun saveTextIn(folder: String, name: String, text: String): String {
             return try {
-                val fol = folder.replace(Regex("[^A-Za-z0-9._-]"), "_").trim('.').ifEmpty { "AstraPlayer" }
+                val fol = folder.replace(Regex("[^A-Za-z0-9._-]"), "_").trim('.').ifEmpty { "PhoenixMedia" }
                 val dir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), fol)
                 dir.mkdirs()
                 val f = File(dir, name.replace(Regex("[\\\\/:*?\"<>|\\u0000-\\u001f]"), "_").trim().ifEmpty { "file" })
@@ -781,7 +781,7 @@ class MainActivity : Activity() {
                 "Download/" + fol + "/" + f.name
             } catch (e: Exception) { "" }
         }
-        @JavascriptInterface fun saveText(name: String, text: String): String = saveTextIn("AstraPlayer-backup", name, text)
+        @JavascriptInterface fun saveText(name: String, text: String): String = saveTextIn("PhoenixMedia-backup", name, text)
         /** Opens Android's own battery-saving list so the user can set Phoenix Media to "Unrestricted" (no special permission needed). */
         @JavascriptInterface fun batteryInfo(): String = try {
             val pm = getSystemService(android.content.Context.POWER_SERVICE) as android.os.PowerManager
@@ -851,7 +851,7 @@ class MainActivity : Activity() {
                 v.translationX = (tx * d).toFloat(); v.translationY = (ty * d).toFloat()
             }
         }
-        /** Saves the picture at [sec] (full size) to Pictures/AstraPlayer. Returns the file name, or "" on failure. */
+        /** Saves the picture at [sec] (full size) to Pictures/PhoenixMedia. Returns the file name, or "" on failure. */
         @JavascriptInterface fun screenshot(sec: Double): String {
             val f = api.currentFile ?: return ""
             return try {
@@ -863,7 +863,7 @@ class MainActivity : Activity() {
                 val cv = android.content.ContentValues().apply {
                     put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, name)
                     put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
-                    if (Build.VERSION.SDK_INT >= 29) put(android.provider.MediaStore.Images.Media.RELATIVE_PATH, "Pictures/AstraPlayer")
+                    if (Build.VERSION.SDK_INT >= 29) put(android.provider.MediaStore.Images.Media.RELATIVE_PATH, "Pictures/PhoenixMedia")
                 }
                 val uri = contentResolver.insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv) ?: return ""
                 contentResolver.openOutputStream(uri)?.use { bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 95, it) }

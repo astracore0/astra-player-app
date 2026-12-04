@@ -4,6 +4,10 @@ Every version and what is new in it. Newest first.
 
 **Version names:** `2.10.38` is a stable release. `2.10.38-beta.1`, `2.10.38-alpha.1` and `2.10.38-experiment.1` are early builds. They are published on GitHub as pre-releases and the app only offers them if you pick that channel in Settings > App info > Updates.
 
+## 2.25.9 (app)
+- Renamed everything from Astra Player to Phoenix Media: app package is now com.astracore.phoenixmedia, scripts, setup, backup name and folders. Old backups still import.
+- Because the package changed, Android installs this as a NEW app next to the old one. Uninstall the old one when you are done. Old settings and history do not carry over (use Backup in the old app first).
+
 ## 2.25.8 (app)
 - Settings: General, Player and Customize now open as native pages (switches and choice lists are real Android views). Other sections still open the web page.
 - New code layout: each native screen is its own file and is loaded only when opened (android/.../screens/).

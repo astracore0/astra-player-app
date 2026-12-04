@@ -1,4 +1,4 @@
-package com.astracore.astraplayer
+package com.astracore.phoenixmedia
 
 import android.media.audiofx.BassBoost
 import android.media.audiofx.Equalizer

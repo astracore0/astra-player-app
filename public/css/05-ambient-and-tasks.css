@@ -87,7 +87,7 @@ html.guest .host-only { display: none !important; }
 .deck-thumb.thumb-fallback::before, .history-thumb.thumb-fallback::before { color:var(--text-2); text-shadow:0 1px 8px rgba(0,0,0,.35); }
 
 
-/* ===== Astra Player UI correction: upload actions (mobile + desktop) =====
+/* ===== Phoenix Media UI correction: upload actions (mobile + desktop) =====
    The legacy icon-only rule fixed these two buttons at 38px while the
    v1.21.7 rule restored their text. Let the controls size to their content. */
 #view-player .upload-zone-bar {
