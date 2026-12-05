@@ -457,6 +457,8 @@ class MainActivity : Activity() {
     private val audioDelay = AudioDelayProcessor()
     private val channelMode = ChannelModeProcessor()
 
+    private var playbackThread: android.os.HandlerThread? = null
+
     private fun ensurePlayer(): ExoPlayer {
         player?.let { return it }
         // Hardware decoders first; the bundled FFmpeg takes over when the phone's chip can't decode the stream (e.g. 10-bit HEVC).
@@ -481,7 +483,9 @@ class MainActivity : Activity() {
             .setPrioritizeTimeOverSizeThresholds(false)
             .setBackBuffer(if (balanced) 0 else 15000, !balanced)
             .build()
-        val p = ExoPlayer.Builder(this, rf).setLoadControl(lc).build()
+        // The player's own thread runs at a higher priority than helper work (like a media app's playback thread), so frames are not late when the UI or other tasks are busy.
+        val pt = playbackThread ?: android.os.HandlerThread("phoenix-playback", android.os.Process.THREAD_PRIORITY_DISPLAY).also { it.start(); playbackThread = it }
+        val p = ExoPlayer.Builder(this, rf).setLoadControl(lc).setPlaybackLooper(pt.looper).build()
         p.addAnalyticsListener(object : androidx.media3.exoplayer.analytics.AnalyticsListener {
             override fun onVideoDecoderInitialized(eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, decoderName: String, initializedTimestampMs: Long, initializationDurationMs: Long) {
                 videoDecName = decoderName

@@ -119,14 +119,30 @@ class SectionScreen(
             cur.text = label(value) + "  ›"
             r.addView(cur)
             r.setOnClickListener {
+                // dropdown anchored under the row (not a dialog)
                 val names = Array(opts.length()) { opts.getJSONArray(it).getString(1) }
-                var sel = (0 until opts.length()).firstOrNull { opts.getJSONArray(it).getString(0) == value } ?: -1
-                AlertDialog.Builder(act).setTitle(o.getString("title"))
-                    .setSingleChoiceItems(names, sel) { dlg, which ->
-                        value = opts.getJSONArray(which).getString(0)
-                        cur.text = label(value) + "  ›"
-                        set(id, value); dlg.dismiss()
-                    }.show()
+                val pw = android.widget.ListPopupWindow(act)
+                pw.anchorView = cur
+                pw.width = dp(200)
+                pw.isModal = true
+                pw.setBackgroundDrawable(GradientDrawable().also { it.cornerRadius = dp(12).toFloat(); it.setColor(Color.parseColor("#1b2230")) })
+                pw.setAdapter(object : android.widget.BaseAdapter() {
+                    override fun getCount() = names.size
+                    override fun getItem(i: Int) = names[i]
+                    override fun getItemId(i: Int) = i.toLong()
+                    override fun getView(i: Int, v: View?, p: android.view.ViewGroup?): View {
+                        val t = TextView(act); t.text = names[i]; t.textSize = 15f
+                        t.setPadding(dp(16), dp(12), dp(16), dp(12))
+                        t.setTextColor(if (opts.getJSONArray(i).getString(0) == value) orange else Color.WHITE)
+                        return t
+                    }
+                })
+                pw.setOnItemClickListener { _, _, which, _ ->
+                    value = opts.getJSONArray(which).getString(0)
+                    cur.text = label(value) + "  ›"
+                    set(id, value); pw.dismiss()
+                }
+                pw.show()
             }
         }
         return r

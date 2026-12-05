@@ -4,6 +4,12 @@ Every version and what is new in it. Newest first.
 
 **Version names:** `2.10.38` is a stable release. `2.10.38-beta.1`, `2.10.38-alpha.1` and `2.10.38-experiment.1` are early builds. They are published on GitHub as pre-releases and the app only offers them if you pick that channel in Settings > App info > Updates.
 
+## 2.25.11 (app)
+- Smoother video: the player now runs on its own higher-priority thread, so frames are less often late when the screen or other work is busy.
+
+## 2.25.10 (app)
+- Settings choices (decoder, seek step, fit...) now open as a dropdown under the row instead of a dialog.
+
 ## 2.25.9 (app)
 - Renamed everything from Astra Player to Phoenix Media: app package is now com.astracore.phoenixmedia, scripts, setup, backup name and folders. Old backups still import.
 - Because the package changed, Android installs this as a NEW app next to the old one. Uninstall the old one when you are done. Old settings and history do not carry over (use Backup in the old app first).
