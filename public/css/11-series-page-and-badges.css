@@ -487,3 +487,129 @@ html body .settings-modal .modal-tabs {
   backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
 }
 .panel-scrim, .panel-scrim.show { background: transparent !important; }
+
+/* Settings menu over the video: no box, no flat dark panel. A soft shade that fades out toward the picture
+   keeps the text readable, and each control gets its own light glass pill. */
+html body .player-wrapper .settings-modal,
+html body .settings-modal,
+html.astra-native .settings-modal {
+  background: linear-gradient(to top, rgba(0,0,0,.74) 0%, rgba(0,0,0,.6) 55%, rgba(0,0,0,0) 100%) !important;
+}
+@media (orientation: landscape) {
+  html body .player-wrapper .settings-modal,
+  html body .settings-modal,
+  html.astra-native .settings-modal {
+    background: linear-gradient(to left, rgba(0,0,0,.74) 0%, rgba(0,0,0,.6) 60%, rgba(0,0,0,0) 100%) !important;
+  }
+}
+html body .settings-modal .card,
+html body .settings-modal .tab-body .card { background: rgba(0,0,0,.38) !important; border: 1px solid rgba(255,255,255,.12) !important; border-radius: 14px; }
+html body .settings-modal .seg,
+html body .settings-modal .opt-row,
+html body .settings-modal .text-in,
+html body .settings-modal .pref-select,
+html body .settings-modal .dd-btn,
+html body .settings-modal .cs-btn { background: rgba(0,0,0,.45) !important; border: 1px solid rgba(255,255,255,.14) !important; }
+html body .settings-modal h6,
+html body .settings-modal .card-title,
+html body .settings-modal .card-note,
+html body .settings-modal label,
+html body .settings-modal p,
+html body .settings-modal span,
+html body .settings-modal b { color: #fff !important; text-shadow: 0 1px 2px rgba(0,0,0,.95), 0 0 8px rgba(0,0,0,.7); }
+html body .settings-modal .tab-btn { color: rgba(255,255,255,.75) !important; text-shadow: 0 1px 3px rgba(0,0,0,.95); }
+html body .settings-modal .tab-btn.active { color: var(--accent-text, #ffb27a) !important; }
+
+
+/* ===== Player panels, streaming-app style (used with the native controls) ===== */
+/* Settings / audio / subtitles: a dark rounded card that drops down under the top buttons */
+html.astra-nc body .settings-modal,
+html.astra-nc body .player-wrapper .settings-modal {
+  position: fixed !important; top: 68px !important; right: calc(24px + var(--safe-r, 0px)) !important; bottom: auto !important; left: auto !important;
+  width: min(460px, 62vw) !important; max-width: none !important; max-height: calc(100dvh - 92px) !important;
+  background: rgba(18,18,20,.94) !important; border: 1px solid rgba(255,255,255,.16) !important; border-radius: 14px !important;
+  box-shadow: 0 14px 40px rgba(0,0,0,.55) !important; transform: none;
+}
+html.astra-nc .settings-modal::before { display: none !important; }
+html.astra-nc body .settings-modal .card,
+html.astra-nc body .settings-modal .tab-body .card { background: transparent !important; border: 0 !important; border-bottom: 1px solid rgba(255,255,255,.1) !important; border-radius: 0; }
+html.astra-nc body .settings-modal .modal-tabs { background: transparent !important; border-bottom: 1px solid rgba(255,255,255,.1) !important; }
+html.astra-nc body .settings-modal h6, html.astra-nc body .settings-modal .card-title { color: rgba(255,255,255,.55) !important; text-shadow: none; font-weight: 600; }
+html.astra-nc body .settings-modal span, html.astra-nc body .settings-modal p, html.astra-nc body .settings-modal label, html.astra-nc body .settings-modal b { text-shadow: none; }
+
+/* Episodes: a full-screen panel, seasons on the left and episode cards on the right */
+html.astra-nc .player-episodes-drawer {
+  position: fixed !important; inset: 0 !important; width: 100% !important; max-width: none !important; height: 100% !important; max-height: none !important;
+  border: 0 !important; border-radius: 0 !important; background: #0c0c0e !important; box-shadow: none !important; transform: none !important;
+  padding: 18px 28px 12px; z-index: 70;
+}
+html.astra-nc .player-episodes-drawer.open { display: grid !important; grid-template-columns: 220px 1fr; grid-template-rows: auto 1fr; column-gap: 22px; }
+html.astra-nc .episodes-drawer-head { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; padding: 4px 6px 14px; }
+html.astra-nc .episodes-drawer-head h4 { margin: 0; flex: 1; font-size: 1.7rem; font-weight: 700; color: #fff; }
+html.astra-nc .ep-auto { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: .9rem; }
+html.astra-nc .ep-seasons { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding-top: 6px; }
+html.astra-nc .ep-season { text-align: left; padding: 12px 16px; border: 0; border-radius: 10px; background: transparent; color: rgba(255,255,255,.7); font-size: 1rem; font-weight: 600; }
+html.astra-nc .ep-season.active { background: #1c1c20; color: #fff; }
+html.astra-nc .episodes-drawer-content { overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 6px; }
+html.astra-nc .drawer-ep-card { display: flex; align-items: center; gap: 22px; padding: 12px; border-radius: 12px; background: transparent; border: 0; }
+html.astra-nc .drawer-ep-card.active { background: #1c1c20; }
+html.astra-nc .drawer-ep-thumb { flex: none; width: 200px; height: 112px; border-radius: 8px; overflow: hidden; }
+html.astra-nc .drawer-ep-title { font-size: 1.15rem; font-weight: 600; color: #fff; }
+html.astra-nc .drawer-ep-sub { font-size: .9rem; color: rgba(255,255,255,.55); }
+html.astra-nc .ep-seasons:empty { display: none; }
+@media (orientation: portrait) {
+  html.astra-nc .player-episodes-drawer.open { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; }
+  html.astra-nc .ep-seasons { flex-direction: row; overflow-x: auto; }
+}
+
+/* Pause screen: title, meta and story on the left over a soft shade */
+html.astra-nc .player-wrapper.is-paused-ui::after {
+  content: ""; position: absolute; inset: 0; z-index: 15; pointer-events: none;
+  background: linear-gradient(to right, rgba(0,0,0,.88) 0%, rgba(0,0,0,.5) 42%, rgba(0,0,0,0) 75%);
+}
+html.astra-nc .paused-info-layer { left: 48px !important; top: auto !important; bottom: 20% !important; max-width: 46% !important; z-index: 17; }
+html.astra-nc .paused-anime-title { font-size: clamp(1.6rem, 4.6vw, 2.6rem) !important; font-weight: 800 !important; letter-spacing: .04em; line-height: 1.12; }
+html.astra-nc .paused-ep-desc { font-size: .95rem; color: rgba(255,255,255,.78); }
+
+/* ===== settings panel as a menu: one view at a time ===== */
+html.astra-nc .settings-modal .modal-tabs { display: none !important; }
+html.astra-nc .settings-modal .tab-body { display: none !important; }
+html.astra-nc .settings-modal[data-nc-view="video"] #tabQuality,
+html.astra-nc .settings-modal[data-nc-view="filters"] #tabFilters,
+html.astra-nc .settings-modal[data-nc-view="subs"] #tabSubs,
+html.astra-nc .settings-modal[data-nc-view="subs"] #tabAudio,
+html.astra-nc .settings-modal[data-nc-view="ai"] #tabSubs,
+html.astra-nc .settings-modal[data-nc-view="eq"] #tabAudio { display: flex !important; flex-direction: column; gap: 6px; padding: 4px 6px 10px; }
+html.astra-nc .settings-modal[data-nc-view="subs"] #aiBox,
+html.astra-nc .settings-modal[data-nc-view="subs"] #eqCard,
+html.astra-nc .settings-modal[data-nc-view="ai"] #tabSubs > .card:not(#aiBox),
+html.astra-nc .settings-modal[data-nc-view="ai"] #tabSubs > .nc-acts,
+html.astra-nc .settings-modal[data-nc-view="eq"] #tabAudio > .card:not(#eqCard),
+html.astra-nc .settings-modal[data-nc-view="eq"] #tabAudio > .nc-acts { display: none !important; }
+.nc-head { display: none; }
+html.astra-nc .nc-head { display: flex; align-items: center; gap: 6px; padding: 10px 10px 8px; position: sticky; top: 0; z-index: 3; background: rgba(18,18,20,.98); border-bottom: 1px solid rgba(255,255,255,.1); }
+html.astra-nc .nc-title { flex: 1; font-size: 1.05rem; font-weight: 700; color: #fff; }
+html.astra-nc .nc-back, html.astra-nc .nc-x { width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #fff; }
+html.astra-nc .nc-back:active, html.astra-nc .nc-x:active { background: rgba(255,255,255,.12); }
+.nc-acts { display: none; flex-direction: column; gap: 8px; margin-top: 6px; }
+html.astra-nc .settings-modal[data-nc-view="video"] .nc-video-acts,
+html.astra-nc .settings-modal[data-nc-view="subs"] .nc-subs-acts,
+html.astra-nc .settings-modal[data-nc-view="subs"] .nc-audio-acts { display: flex; }
+.nc-act { display: flex; align-items: center; gap: 10px; width: 100%; padding: 13px 14px; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; background: rgba(255,255,255,.06); color: #fff; text-align: left; }
+.nc-act:active { background: rgba(255,255,255,.12); }
+.nc-act-t { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.nc-act-t b { font-size: .95rem; font-weight: 700; }
+.nc-act-t small { font-size: .76rem; color: rgba(255,255,255,.55); }
+.nc-act svg { color: var(--accent, #ff7a1a); flex: none; }
+html.astra-nc .settings-modal .pill-btn.highlight { background: var(--accent) !important; color: #1a0d02 !important; }
+html.astra-nc .settings-modal .custom-range { accent-color: var(--accent); }
+html.astra-nc .settings-modal .opt-row { color: #fff; }
+html.astra-nc .settings-modal .opt-row.selected { background: rgba(255,122,26,.16) !important; color: #ffb27a !important; }
+html.astra-nc .settings-modal .opt-col .opt-row { padding: 9px 12px; min-height: 0; }
+html.astra-nc .settings-modal .card { padding: 10px 6px; }
+/* the whole panel scrolls (not each tab body), so Subtitles + Audio + their buttons all fit */
+html.astra-nc body .settings-modal { overflow-y: auto !important; overscroll-behavior: contain; }
+html.astra-nc .settings-modal .tab-body { overflow: visible !important; flex: none !important; max-height: none !important; min-height: 0 !important; height: auto !important; }
+@media (orientation: portrait) {
+  html.astra-nc body .settings-modal, html.astra-nc body .player-wrapper .settings-modal { left: 12px !important; right: 12px !important; width: auto !important; }
+}

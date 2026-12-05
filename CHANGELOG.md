@@ -4,6 +4,20 @@ Every version and what is new in it. Newest first.
 
 **Version names:** `2.10.38` is a stable release. `2.10.38-beta.1`, `2.10.38-alpha.1` and `2.10.38-experiment.1` are early builds. They are published on GitHub as pre-releases and the app only offers them if you pick that channel in Settings > App info > Updates.
 
+## 2.25.16 (app)
+- Video menu: Quality choice, then "Advanced view" (frames, resolution, decoder, live) and "Filters" (presets, sharpness, brightness, colour).
+- Audio & Subtitles menu: subtitle tracks and audio tracks, with "AI subtitles" (make subtitles) and "Audio equalizer" opening as their own pages with a back arrow.
+- All of it uses the same dark rounded card and orange accent; the whole panel scrolls.
+
+## 2.25.15 (app)
+- New player layout (streaming-app style): title and episode top left; Video, Audio & Subtitles, Next Episode top right; replay 10, play/pause, forward 10 in the middle; thin seekbar with time; play and volume left, Episodes centre, lock, cast and exit fullscreen right.
+- Episodes opens a full-screen panel: seasons on the left, episode cards on the right, Auto next toggle.
+- Settings, audio and subtitle panels drop down from the top right as a dark rounded card.
+- The pause screen is on the left (big title, details, story) over a soft shade.
+
+## 2.25.14 (app)
+- Player settings menu is readable over any picture: a soft shade that fades toward the video (no flat dark box), light glass behind each control, brighter text with a shadow.
+
 ## 2.25.13 (app)
 - Player buttons (previous, -10s, play/pause, +10s, next) moved below the seekbar; the centre of the picture is clear.
 - Play, pause, seek and speed from the native controls now go through the page's player, so the pause screen and history stay in step.

@@ -3,6 +3,7 @@ package com.astracore.phoenixmedia
 import android.app.Activity
 import android.content.Context
 import android.graphics.Color
+import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.media.AudioManager
 import android.os.Handler
@@ -12,7 +13,6 @@ import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
-import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.ImageButton
 import android.widget.ImageView
@@ -24,16 +24,17 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.DefaultTimeBar
 import androidx.media3.ui.TimeBar
+import org.json.JSONObject
 import kotlin.math.abs
 
 /**
- * Native player controls (plain Android Views) drawn over the video while the player is fullscreen.
- * Buttons, seekbar, gestures and the brightness / volume indicators all live here, so touches
- * never go through the WebView.
+ * Native player controls (plain Android Views) over the fullscreen video, laid out like a streaming app:
+ * top: title + episode, then Video / Audio & Subtitles / Next Episode;  middle: replay 10, play/pause, forward 10;
+ * bottom: thin seekbar with time, then play + volume (left), Episodes (centre), lock + cast + exit fullscreen (right).
+ * The panels those buttons open (settings tabs, episode list) are the page's own, restyled to match.
  *
- * Gestures: single tap shows/hides controls, double tap left/right = -10 s / +10 s,
- * drag horizontally = seek, drag vertically on the left half = brightness, on the right half = volume.
- * The indicator appears on the OPPOSITE side of the drag.
+ * Gestures: tap shows/hides, double tap left/right = -10 s / +10 s, horizontal drag = seek,
+ * vertical drag on the left half = brightness, on the right half = volume (indicator on the opposite side).
  */
 @UnstableApi
 class NativeControls(
@@ -43,33 +44,35 @@ class NativeControls(
 ) : FrameLayout(act) {
 
     interface Callbacks {
-        fun prev()
         fun next()
         fun back()
-        fun menu()
-        fun fit(zoom: Boolean)
+        fun panel(name: String)          // "video" | "subs" | "episodes"
         fun toggle()
         fun seekBy(sec: Double)
         fun seekTo(sec: Double)
-        fun rate(r: Float)
-        fun title(done: (String) -> Unit)
+        fun mute()
+        fun cast()
+        fun info(done: (title: String, sub: String, quality: String, muted: Boolean) -> Unit)
     }
 
-    private val orange = Color.parseColor("#FF7A1A")
+    private val accent = Color.parseColor("#FF7A1A")
     private val h = Handler(Looper.getMainLooper())
     private val dm = act.resources.displayMetrics
     private fun dp(v: Int) = (v * dm.density).toInt()
 
-    private val topBar = LinearLayout(act)
-    private val bottom = LinearLayout(act)
+    private val topBar = FrameLayout(act)
     private val titleTv = TextView(act)
-    private val posTv = TextView(act)
-    private val durTv = TextView(act)
+    private val subTv = TextView(act)
+    private val qualTv = TextView(act)
+    private val mid = LinearLayout(act)
+    private val bottom = LinearLayout(act)
+    private val timeTv = TextView(act)
     private val bar = DefaultTimeBar(act)
     private val playBtn: ImageButton
+    private val bigPlay: ImageButton
+    private val volBtn: ImageButton
     private val lockBtn: ImageButton
-    private val speedBtn = TextView(act)
-    private val fitBtn: ImageButton
+    private val btnRow = FrameLayout(act)
     private val seekToast = TextView(act)
     private val ind = LinearLayout(act)
     private val indIcon = ImageView(act)
@@ -79,10 +82,8 @@ class NativeControls(
 
     private var shown = true
     private var locked = false
-    private var zoom = false
     private var scrubbing = false
-    private val speeds = floatArrayOf(0.5f, 0.75f, 1f, 1.25f, 1.5f, 2f)
-    private var speedIdx = 2
+    private var remaining = true
 
     private val tick = object : Runnable {
         override fun run() { refresh(); h.postDelayed(this, 250) }
@@ -91,82 +92,93 @@ class NativeControls(
 
     init {
         visibility = GONE
-        // touch layer (below the controls)
         val touch = View(act)
         addView(touch, LayoutParams(-1, -1))
         setupGestures(touch)
 
-        // top bar
-        topBar.orientation = LinearLayout.HORIZONTAL
-        topBar.gravity = Gravity.CENTER_VERTICAL
-        topBar.setPadding(dp(8), dp(8), dp(8), dp(24))
-        topBar.background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xCC000000.toInt(), 0))
-        topBar.addView(icon(R.drawable.nc_back) { cb.back() }, LinearLayout.LayoutParams(dp(44), dp(44)))
-        titleTv.setTextColor(Color.WHITE); titleTv.textSize = 15f; titleTv.maxLines = 1
+        // ---- top: title block left, text buttons right ----
+        topBar.setPadding(dp(24), dp(14), dp(24), dp(30))
+        topBar.background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(0xB3000000.toInt(), 0))
+        val tl = LinearLayout(act); tl.orientation = LinearLayout.VERTICAL
+        titleTv.setTextColor(Color.WHITE); titleTv.textSize = 20f; titleTv.typeface = Typeface.DEFAULT_BOLD; titleTv.maxLines = 1
         titleTv.ellipsize = android.text.TextUtils.TruncateAt.END
-        titleTv.setPadding(dp(6), 0, dp(6), 0)
-        topBar.addView(titleTv, LinearLayout.LayoutParams(0, -2, 1f))
-        topBar.addView(icon(R.drawable.nc_more) { cb.menu() }, LinearLayout.LayoutParams(dp(44), dp(44)))
+        subTv.setTextColor(0xCCFFFFFF.toInt()); subTv.textSize = 12f
+        tl.addView(titleTv); tl.addView(subTv)
+        topBar.addView(tl, LayoutParams(-2, -2, Gravity.START or Gravity.TOP).also { it.marginEnd = dp(360) })
+        val tr = LinearLayout(act); tr.gravity = Gravity.CENTER_VERTICAL
+        tr.addView(textBtn(R.drawable.nc_video, "Video", qualTv) { cb.panel("video") })
+        tr.addView(textBtn(R.drawable.nc_cc, "Audio & Subtitles", null) { cb.panel("subs") })
+        tr.addView(textBtn(R.drawable.nc_next, "Next Episode", null) { cb.next() })
+        topBar.addView(tr, LayoutParams(-2, -2, Gravity.END or Gravity.TOP))
         addView(topBar, LayoutParams(-1, -2, Gravity.TOP))
 
-        // bottom: seekbar + row
+        // ---- middle: replay 10 / play / forward 10 ----
+        mid.gravity = Gravity.CENTER
+        mid.addView(skipBtn(false) { seekBy(-10_000) }, LinearLayout.LayoutParams(dp(64), dp(64)))
+        bigPlay = icon(R.drawable.nc_pause) { togglePlay() }
+        bigPlay.setPadding(dp(8), dp(8), dp(8), dp(8))
+        mid.addView(bigPlay, LinearLayout.LayoutParams(dp(84), dp(84)).also { it.setMargins(dp(56), 0, dp(56), 0) })
+        mid.addView(skipBtn(true) { seekBy(10_000) }, LinearLayout.LayoutParams(dp(64), dp(64)))
+        addView(mid, LayoutParams(-2, -2, Gravity.CENTER))
+
+        // ---- bottom: seekbar + time, then the button row ----
         bottom.orientation = LinearLayout.VERTICAL
-        bottom.setPadding(dp(16), dp(24), dp(16), dp(8))
-        bottom.background = GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, intArrayOf(0xCC000000.toInt(), 0))
-        val times = LinearLayout(act); times.orientation = LinearLayout.HORIZONTAL; times.gravity = Gravity.CENTER_VERTICAL
-        for (t in listOf(posTv, durTv)) { t.setTextColor(Color.WHITE); t.textSize = 12f; t.text = "0:00" }
-        times.addView(posTv, LinearLayout.LayoutParams(-2, -2))
-        bar.setPlayedColor(orange); bar.setScrubberColor(orange)
+        bottom.setPadding(dp(24), dp(30), dp(24), dp(10))
+        bottom.background = GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, intArrayOf(0xB3000000.toInt(), 0))
+        val line = LinearLayout(act); line.gravity = Gravity.CENTER_VERTICAL
+        bar.setPlayedColor(accent); bar.setScrubberColor(accent)
         bar.setBufferedColor(0x66FFFFFF); bar.setUnplayedColor(0x33FFFFFF)
         bar.addListener(object : TimeBar.OnScrubListener {
             override fun onScrubStart(t: TimeBar, position: Long) { scrubbing = true; h.removeCallbacks(hide) }
-            override fun onScrubMove(t: TimeBar, position: Long) { posTv.text = fmt(position) }
+            override fun onScrubMove(t: TimeBar, position: Long) { timeTv.text = fmt(position) }
             override fun onScrubStop(t: TimeBar, position: Long, canceled: Boolean) {
                 scrubbing = false
                 if (!canceled) cb.seekTo(position / 1000.0)
                 poke()
             }
         })
-        times.addView(bar, LinearLayout.LayoutParams(0, dp(36), 1f).also { it.setMargins(dp(8), 0, dp(8), 0) })
-        times.addView(durTv, LinearLayout.LayoutParams(-2, -2))
-        bottom.addView(times, LinearLayout.LayoutParams(-1, -2))
+        line.addView(bar, LinearLayout.LayoutParams(0, dp(30), 1f))
+        timeTv.setTextColor(Color.WHITE); timeTv.textSize = 14f; timeTv.setPadding(dp(14), 0, 0, 0)
+        timeTv.setOnClickListener { remaining = !remaining; refresh() }
+        line.addView(timeTv, LinearLayout.LayoutParams(-2, -2))
+        bottom.addView(line, LinearLayout.LayoutParams(-1, -2))
 
-        val row = LinearLayout(act); row.orientation = LinearLayout.HORIZONTAL; row.gravity = Gravity.CENTER_VERTICAL
-        lockBtn = icon(R.drawable.nc_lock) { setLocked(true) }
-        row.addView(lockBtn, LinearLayout.LayoutParams(dp(44), dp(44)))
-        row.addView(View(act), LinearLayout.LayoutParams(0, 1, 1f))
-        row.addView(icon(R.drawable.nc_prev) { cb.prev() }, LinearLayout.LayoutParams(dp(46), dp(46)))
-        row.addView(icon(R.drawable.nc_rew) { seekBy(-10_000) }, LinearLayout.LayoutParams(dp(46), dp(46)))
+        // row: [play][volume] ...... [Episodes ^] ...... [lock][cast][exit]
+        val left = LinearLayout(act); left.gravity = Gravity.CENTER_VERTICAL
         playBtn = icon(R.drawable.nc_pause) { togglePlay() }
-        val pl = LinearLayout.LayoutParams(dp(56), dp(56)); pl.setMargins(dp(8), 0, dp(8), 0)
-        playBtn.setPadding(dp(12), dp(12), dp(12), dp(12))
-        playBtn.background = GradientDrawable().also { it.shape = GradientDrawable.OVAL; it.setColor(0x66000000); it.setStroke(dp(2), orange) }
-        row.addView(playBtn, pl)
-        row.addView(icon(R.drawable.nc_fwd) { seekBy(10_000) }, LinearLayout.LayoutParams(dp(46), dp(46)))
-        row.addView(icon(R.drawable.nc_next) { cb.next() }, LinearLayout.LayoutParams(dp(46), dp(46)))
-        row.addView(View(act), LinearLayout.LayoutParams(0, 1, 1f))
-        speedBtn.text = "1x"; speedBtn.setTextColor(Color.WHITE); speedBtn.textSize = 14f; speedBtn.gravity = Gravity.CENTER
-        speedBtn.setOnClickListener { cycleSpeed() }
-        row.addView(speedBtn, LinearLayout.LayoutParams(dp(44), dp(44)))
-        fitBtn = icon(R.drawable.nc_fit) { zoom = !zoom; cb.fit(zoom); poke() }
-        row.addView(fitBtn, LinearLayout.LayoutParams(dp(44), dp(44)))
-        bottom.addView(row, LinearLayout.LayoutParams(-1, -2))
+        volBtn = icon(R.drawable.nc_vol) { cb.mute() }
+        left.addView(playBtn, LinearLayout.LayoutParams(dp(46), dp(46)))
+        left.addView(volBtn, LinearLayout.LayoutParams(dp(46), dp(46)))
+        btnRow.addView(left, LayoutParams(-2, -2, Gravity.START or Gravity.CENTER_VERTICAL))
+        val ep = LinearLayout(act); ep.gravity = Gravity.CENTER
+        val epT = TextView(act); epT.text = "Episodes"; epT.setTextColor(Color.WHITE); epT.textSize = 15f; epT.typeface = Typeface.DEFAULT_BOLD
+        val epI = ImageView(act); epI.setImageResource(R.drawable.nc_chev_up)
+        ep.addView(epT); ep.addView(epI, LinearLayout.LayoutParams(dp(22), dp(22)).also { it.marginStart = dp(4) })
+        ep.setPadding(dp(14), dp(10), dp(14), dp(10))
+        ep.setOnClickListener { cb.panel("episodes") }
+        btnRow.addView(ep, LayoutParams(-2, -2, Gravity.CENTER))
+        val right = LinearLayout(act); right.gravity = Gravity.CENTER_VERTICAL
+        lockBtn = icon(R.drawable.nc_unlock) { setLocked(true) }
+        right.addView(lockBtn, LinearLayout.LayoutParams(dp(46), dp(46)))
+        right.addView(icon(R.drawable.nc_cast) { cb.cast() }, LinearLayout.LayoutParams(dp(46), dp(46)))
+        right.addView(icon(R.drawable.nc_fsexit) { cb.back() }, LinearLayout.LayoutParams(dp(46), dp(46)))
+        btnRow.addView(right, LayoutParams(-2, -2, Gravity.END or Gravity.CENTER_VERTICAL))
+        bottom.addView(btnRow, LinearLayout.LayoutParams(-1, dp(48)))
         addView(bottom, LayoutParams(-1, -2, Gravity.BOTTOM))
 
-        // seek toast
+        // ---- seek toast + brightness/volume indicator ----
         seekToast.setTextColor(Color.WHITE); seekToast.textSize = 22f; seekToast.gravity = Gravity.CENTER
         seekToast.setPadding(dp(16), dp(8), dp(16), dp(8)); seekToast.visibility = GONE
         seekToast.background = GradientDrawable().also { it.cornerRadius = dp(12).toFloat(); it.setColor(0xAA000000.toInt()) }
-        addView(seekToast, LayoutParams(-2, -2, Gravity.CENTER_HORIZONTAL or Gravity.TOP).also { it.topMargin = dp(70) })
+        addView(seekToast, LayoutParams(-2, -2, Gravity.CENTER_HORIZONTAL or Gravity.TOP).also { it.topMargin = dp(80) })
 
-        // brightness / volume indicator
         ind.orientation = LinearLayout.VERTICAL; ind.gravity = Gravity.CENTER_HORIZONTAL
         ind.setPadding(dp(10), dp(12), dp(10), dp(12)); ind.visibility = GONE
         ind.background = GradientDrawable().also { it.cornerRadius = dp(16).toFloat(); it.setColor(0xAA000000.toInt()) }
         indTv.setTextColor(Color.WHITE); indTv.textSize = 12f; indTv.gravity = Gravity.CENTER
         ind.addView(indTv, LinearLayout.LayoutParams(-2, -2))
         indTrack.background = GradientDrawable().also { it.cornerRadius = dp(3).toFloat(); it.setColor(0x44FFFFFF) }
-        indFill.background = GradientDrawable().also { it.cornerRadius = dp(3).toFloat(); it.setColor(orange) }
+        indFill.background = GradientDrawable().also { it.cornerRadius = dp(3).toFloat(); it.setColor(accent) }
         indTrack.addView(indFill, LayoutParams(-1, 0, Gravity.BOTTOM))
         ind.addView(indTrack, LinearLayout.LayoutParams(dp(6), dp(120)).also { it.setMargins(0, dp(8), 0, dp(8)) })
         ind.addView(indIcon, LinearLayout.LayoutParams(dp(22), dp(22)))
@@ -183,13 +195,41 @@ class NativeControls(
         return b
     }
 
+    /** Text button with a small icon, like "[ ] Video  Auto". [extra] is an optional dim value shown after the label. */
+    private fun textBtn(res: Int, label: String, extra: TextView?, click: () -> Unit): View {
+        val l = LinearLayout(act); l.gravity = Gravity.CENTER_VERTICAL
+        l.setPadding(dp(12), dp(8), dp(12), dp(8))
+        val i = ImageView(act); i.setImageResource(res)
+        l.addView(i, LinearLayout.LayoutParams(dp(20), dp(20)))
+        val t = TextView(act); t.text = label; t.setTextColor(Color.WHITE); t.textSize = 14f; t.typeface = Typeface.DEFAULT_BOLD
+        t.setPadding(dp(8), 0, 0, 0)
+        l.addView(t)
+        if (extra != null) { extra.setTextColor(0xAAFFFFFF.toInt()); extra.textSize = 12f; extra.setPadding(dp(8), 0, 0, 0); l.addView(extra) }
+        l.setOnClickListener { click(); poke() }
+        return l
+    }
+
+    /** Replay-10 / forward-10: a circular arrow with "10" in the middle (forward = mirrored arrow). */
+    private fun skipBtn(fwd: Boolean, click: () -> Unit): View {
+        val f = FrameLayout(act)
+        val i = ImageView(act); i.setImageResource(R.drawable.nc_replay)
+        i.scaleType = ImageView.ScaleType.FIT_CENTER
+        if (fwd) i.scaleX = -1f
+        f.addView(i, LayoutParams(-1, -1))
+        val t = TextView(act); t.text = "10"; t.setTextColor(Color.WHITE); t.textSize = 13f; t.typeface = Typeface.DEFAULT_BOLD
+        t.gravity = Gravity.CENTER
+        f.addView(t, LayoutParams(-1, -1).also { it.topMargin = dp(4) })
+        f.setPadding(dp(4), dp(4), dp(4), dp(4))
+        f.setOnClickListener { click(); poke() }
+        return f
+    }
+
     // ---------- show / hide ----------
     fun open() {
         visibility = VISIBLE
-        locked = false
         setLocked(false)
         setShown(true)
-        cb.title { titleTv.text = it }
+        loadInfo()
         h.removeCallbacks(tick); h.post(tick)
     }
 
@@ -199,29 +239,40 @@ class NativeControls(
         ind.visibility = GONE; seekToast.visibility = GONE
     }
 
-    /** Menu (web settings) is open: step aside so the web page gets touches. */
+    /** A page panel (settings, episodes) is open: step aside so the page gets the touches. */
     fun suspend() { visibility = GONE; h.removeCallbacks(hide) }
-    fun resumeFromMenu() { if (parent != null) { visibility = VISIBLE; setShown(true); cb.title { titleTv.text = it } } }
+    fun resumeFromMenu() { if (parent != null) { visibility = VISIBLE; setShown(true); loadInfo() } }
+
+    fun refreshInfo() = loadInfo()
+
+    private fun loadInfo() {
+        cb.info { t, s, q, muted ->
+            act.runOnUiThread {
+                titleTv.text = t; subTv.text = s; qualTv.text = q
+                volBtn.setImageResource(if (muted) R.drawable.nc_mute else R.drawable.nc_vol)
+            }
+        }
+    }
 
     private fun setShown(on: Boolean) {
         shown = on
-        val v = if (on && !locked) VISIBLE else GONE
-        topBar.visibility = v
+        val show = on && !locked
+        topBar.visibility = if (show) VISIBLE else GONE
+        mid.visibility = if (show) VISIBLE else GONE
         bottom.visibility = if (on) VISIBLE else GONE
-        // when locked only the lock button row stays (so the user can unlock)
-        bottom.getChildAt(0).visibility = if (locked) GONE else VISIBLE
-        val btnRow = bottom.getChildAt(1) as LinearLayout
-        for (i in 0 until btnRow.childCount) { val c = btnRow.getChildAt(i); c.visibility = if (locked && c !== lockBtn) GONE else VISIBLE }
+        (bottom.getChildAt(0)).visibility = if (locked) GONE else VISIBLE
+        for (i in 0 until btnRow.childCount) btnRow.getChildAt(i).visibility = if (locked && i != 2) GONE else VISIBLE
+        if (locked) { val r = btnRow.getChildAt(2) as LinearLayout; for (i in 0 until r.childCount) r.getChildAt(i).visibility = if (r.getChildAt(i) === lockBtn) VISIBLE else GONE }
+        else { val r = btnRow.getChildAt(2) as LinearLayout; for (i in 0 until r.childCount) r.getChildAt(i).visibility = VISIBLE }
         h.removeCallbacks(hide)
-        if (on && !locked) h.postDelayed(hide, 3500)
-        if (on && locked) h.postDelayed(hide, 2500)
+        if (on) h.postDelayed(hide, if (locked) 2500 else 3500)
     }
 
     private fun poke() { if (shown) setShown(true) }
 
     private fun setLocked(l: Boolean) {
         locked = l
-        lockBtn.setImageResource(if (l) R.drawable.nc_unlock else R.drawable.nc_lock)
+        lockBtn.setImageResource(if (l) R.drawable.nc_lock else R.drawable.nc_unlock)
         lockBtn.setOnClickListener { setLocked(!locked) }
         setShown(true)
     }
@@ -231,20 +282,13 @@ class NativeControls(
         val p = player() ?: return
         if (p.playbackState == Player.STATE_ENDED) cb.seekTo(0.0)
         cb.toggle()
-        // show the new icon straight away; the 250 ms refresh keeps it right afterwards
-        playBtn.setImageResource(if (p.playWhenReady && p.playbackState != Player.STATE_ENDED) R.drawable.nc_play else R.drawable.nc_pause)
+        val icon = if (p.playWhenReady && p.playbackState != Player.STATE_ENDED) R.drawable.nc_play else R.drawable.nc_pause
+        playBtn.setImageResource(icon); bigPlay.setImageResource(icon)
     }
 
     private fun seekBy(ms: Long) {
         cb.seekBy(ms / 1000.0)
         flash(if (ms > 0) "+${ms / 1000}s" else "${ms / 1000}s")
-    }
-
-    private fun cycleSpeed() {
-        speedIdx = (speedIdx + 1) % speeds.size
-        cb.rate(speeds[speedIdx])
-        speedBtn.text = (if (speeds[speedIdx] % 1f == 0f) speeds[speedIdx].toInt().toString() else speeds[speedIdx].toString()) + "x"
-        poke()
     }
 
     private fun flash(text: String) {
@@ -256,14 +300,14 @@ class NativeControls(
 
     private fun refresh() {
         val p = player() ?: return
-        playBtn.setImageResource(if (p.playWhenReady && p.playbackState != Player.STATE_ENDED) R.drawable.nc_pause else R.drawable.nc_play)
+        val icon = if (p.playWhenReady && p.playbackState != Player.STATE_ENDED) R.drawable.nc_pause else R.drawable.nc_play
+        playBtn.setImageResource(icon); bigPlay.setImageResource(icon)
         if (scrubbing) return
         val d = if (p.duration == C.TIME_UNSET) 0L else p.duration
         bar.setDuration(d)
         bar.setPosition(p.currentPosition)
         bar.setBufferedPosition(p.bufferedPosition)
-        posTv.text = fmt(p.currentPosition)
-        durTv.text = fmt(d)
+        timeTv.text = if (remaining && d > 0) fmt(d - p.currentPosition) else fmt(p.currentPosition)
     }
 
     private fun fmt(ms: Long): String {

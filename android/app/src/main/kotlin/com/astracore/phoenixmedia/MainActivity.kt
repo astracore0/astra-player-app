@@ -115,16 +115,22 @@ class MainActivity : Activity() {
         web.setBackgroundColor(Color.TRANSPARENT)
         rootView.addView(web, FrameLayout.LayoutParams(-1, -1))
         nc = NativeControls(this, { player }, object : NativeControls.Callbacks {
-            override fun prev() = js("window.astraNc&&astraNc.prev()")
             override fun next() = js("window.astraNc&&astraNc.next()")
             override fun back() = js("window.astraNc&&astraNc.back()")
             override fun toggle() = js("window.astraNc&&astraNc.toggle()")
             override fun seekBy(sec: Double) = js("window.astraNc&&astraNc.seekBy($sec)")
             override fun seekTo(sec: Double) = js("window.astraNc&&astraNc.seekTo($sec)")
-            override fun rate(r: Float) = js("window.astraNc&&astraNc.rate($r)")
-            override fun menu() { nc.suspend(); js("window.astraNc&&astraNc.menu()") }
-            override fun fit(zoom: Boolean) { playerView.resizeMode = if (zoom) AspectRatioFrameLayout.RESIZE_MODE_ZOOM else AspectRatioFrameLayout.RESIZE_MODE_FIT }
-            override fun title(done: (String) -> Unit) { ui.post { web.evaluateJavascript("(window.astraNc?astraNc.title():'')") { r -> done(try { org.json.JSONTokener(r ?: "\"\"").nextValue().toString() } catch (e: Exception) { "" }) } } }
+            override fun mute() { js("window.astraNc&&astraNc.mute()"); ui.postDelayed({ nc.refreshInfo() }, 150) }
+            override fun cast() { nc.suspend(); js("window.astraNc&&astraNc.cast()") }
+            override fun panel(name: String) { nc.suspend(); js("window.astraNc&&astraNc.panel('$name')") }
+            override fun info(done: (String, String, String, Boolean) -> Unit) {
+                ui.post {
+                    web.evaluateJavascript("(window.astraNc?JSON.stringify(astraNc.info()):'{}')") { r ->
+                        val o = try { JSONObject(org.json.JSONTokener(r ?: "\"{}\"").nextValue().toString()) } catch (e: Exception) { JSONObject() }
+                        done(o.optString("t"), o.optString("s"), o.optString("q"), o.optBoolean("m"))
+                    }
+                }
+            }
         })
         rootView.addView(nc, FrameLayout.LayoutParams(-1, -1))   // above the WebView; only visible in fullscreen
         val screenBox = FrameLayout(this); screenBox.visibility = View.GONE

@@ -24,7 +24,23 @@ function subLine(item) {
   return escapeHtml(parts.filter(Boolean).join(' · '));
 }
 
+// Season column of the episode panel: every season folder of this series (one button when there is only one)
+function renderEpSeasons() {
+  const box = document.getElementById('epSeasons'); if (!box) return;
+  box.innerHTML = '';
+  const seasons = seasonSiblings();
+  const here = currentPathTokens.join(' / ');
+  const mk = (label, key, active) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'ep-season' + (active ? ' active' : ''); b.textContent = label;
+    if (key) b.onclick = () => { currentPathTokens = key.split(' / '); currentVideoList = fullLibrary[key]; renderInlinePlaylist(); renderFloatingEpisodes(); };
+    box.appendChild(b);
+  };
+  if (seasons.length > 1) seasons.forEach((k) => mk(seasonLabel(k), k, k === here));
+  else mk(seasons.length ? seasonLabel(seasons[0]) : (currentPathTokens.length ? seasonLabel(here) : 'Episodes'), null, true);
+}
+
 function renderFloatingEpisodes() {
+  renderEpSeasons();
   episodesDrawerList.innerHTML = '';
   const pBtn = $("prevEpBtn"), nBtn = $("nextEpBtn");
   const activeIdx = currentVideoList.findIndex(isActiveItem);
