@@ -343,7 +343,15 @@ function navigateTo(hash, noPush) {
   document.querySelectorAll('.page-view').forEach((p) => p.classList.remove('active'));
 
   const view = $(`view-${target}`);
-  if (view) view.classList.add('active');
+  if (view) {
+    // slide direction: by position in the tab bar; pages outside the bar slide in from the right
+    const order = Array.from(document.querySelectorAll('#appTabbar button')).map((b) => b.dataset.hash);
+    const a = order.indexOf(prevView), b = order.indexOf(target);
+    const back = (a >= 0 && b >= 0) ? b < a : (a < 0 && b >= 0);
+    view.dataset.dir = back ? 'l' : 'r';
+    view.classList.remove('active'); void view.offsetWidth; // restart the animation
+    view.classList.add('active');
+  }
   window.scrollTo(0, 0); // each page opens at its top (the player must never land off-screen)
 
   if (target === 'home') { renderDashboard(homeQuickSearch ? homeQuickSearch.value.trim() : ''); renderHistory(); }

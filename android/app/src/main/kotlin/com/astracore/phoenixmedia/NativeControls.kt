@@ -48,6 +48,10 @@ class NativeControls(
         fun back()
         fun menu()
         fun fit(zoom: Boolean)
+        fun toggle()
+        fun seekBy(sec: Double)
+        fun seekTo(sec: Double)
+        fun rate(r: Float)
         fun title(done: (String) -> Unit)
     }
 
@@ -57,7 +61,6 @@ class NativeControls(
     private fun dp(v: Int) = (v * dm.density).toInt()
 
     private val topBar = LinearLayout(act)
-    private val center = LinearLayout(act)
     private val bottom = LinearLayout(act)
     private val titleTv = TextView(act)
     private val posTv = TextView(act)
@@ -106,20 +109,6 @@ class NativeControls(
         topBar.addView(icon(R.drawable.nc_more) { cb.menu() }, LinearLayout.LayoutParams(dp(44), dp(44)))
         addView(topBar, LayoutParams(-1, -2, Gravity.TOP))
 
-        // centre buttons
-        center.orientation = LinearLayout.HORIZONTAL
-        center.gravity = Gravity.CENTER
-        center.addView(icon(R.drawable.nc_prev) { cb.prev() }, LinearLayout.LayoutParams(dp(52), dp(52)))
-        center.addView(icon(R.drawable.nc_rew) { seekBy(-10_000) }, LinearLayout.LayoutParams(dp(52), dp(52)))
-        playBtn = icon(R.drawable.nc_pause) { togglePlay() }
-        val pl = LinearLayout.LayoutParams(dp(72), dp(72)); pl.setMargins(dp(16), 0, dp(16), 0)
-        playBtn.setPadding(dp(14), dp(14), dp(14), dp(14))
-        playBtn.background = GradientDrawable().also { it.shape = GradientDrawable.OVAL; it.setColor(0x99000000.toInt()); it.setStroke(dp(2), orange) }
-        center.addView(playBtn, pl)
-        center.addView(icon(R.drawable.nc_fwd) { seekBy(10_000) }, LinearLayout.LayoutParams(dp(52), dp(52)))
-        center.addView(icon(R.drawable.nc_next) { cb.next() }, LinearLayout.LayoutParams(dp(52), dp(52)))
-        addView(center, LayoutParams(-2, -2, Gravity.CENTER))
-
         // bottom: seekbar + row
         bottom.orientation = LinearLayout.VERTICAL
         bottom.setPadding(dp(16), dp(24), dp(16), dp(8))
@@ -134,7 +123,7 @@ class NativeControls(
             override fun onScrubMove(t: TimeBar, position: Long) { posTv.text = fmt(position) }
             override fun onScrubStop(t: TimeBar, position: Long, canceled: Boolean) {
                 scrubbing = false
-                if (!canceled) player()?.seekTo(position)
+                if (!canceled) cb.seekTo(position / 1000.0)
                 poke()
             }
         })
@@ -146,9 +135,19 @@ class NativeControls(
         lockBtn = icon(R.drawable.nc_lock) { setLocked(true) }
         row.addView(lockBtn, LinearLayout.LayoutParams(dp(44), dp(44)))
         row.addView(View(act), LinearLayout.LayoutParams(0, 1, 1f))
+        row.addView(icon(R.drawable.nc_prev) { cb.prev() }, LinearLayout.LayoutParams(dp(46), dp(46)))
+        row.addView(icon(R.drawable.nc_rew) { seekBy(-10_000) }, LinearLayout.LayoutParams(dp(46), dp(46)))
+        playBtn = icon(R.drawable.nc_pause) { togglePlay() }
+        val pl = LinearLayout.LayoutParams(dp(56), dp(56)); pl.setMargins(dp(8), 0, dp(8), 0)
+        playBtn.setPadding(dp(12), dp(12), dp(12), dp(12))
+        playBtn.background = GradientDrawable().also { it.shape = GradientDrawable.OVAL; it.setColor(0x66000000); it.setStroke(dp(2), orange) }
+        row.addView(playBtn, pl)
+        row.addView(icon(R.drawable.nc_fwd) { seekBy(10_000) }, LinearLayout.LayoutParams(dp(46), dp(46)))
+        row.addView(icon(R.drawable.nc_next) { cb.next() }, LinearLayout.LayoutParams(dp(46), dp(46)))
+        row.addView(View(act), LinearLayout.LayoutParams(0, 1, 1f))
         speedBtn.text = "1x"; speedBtn.setTextColor(Color.WHITE); speedBtn.textSize = 14f; speedBtn.gravity = Gravity.CENTER
         speedBtn.setOnClickListener { cycleSpeed() }
-        row.addView(speedBtn, LinearLayout.LayoutParams(dp(56), dp(44)))
+        row.addView(speedBtn, LinearLayout.LayoutParams(dp(44), dp(44)))
         fitBtn = icon(R.drawable.nc_fit) { zoom = !zoom; cb.fit(zoom); poke() }
         row.addView(fitBtn, LinearLayout.LayoutParams(dp(44), dp(44)))
         bottom.addView(row, LinearLayout.LayoutParams(-1, -2))
@@ -207,11 +206,12 @@ class NativeControls(
     private fun setShown(on: Boolean) {
         shown = on
         val v = if (on && !locked) VISIBLE else GONE
-        topBar.visibility = v; center.visibility = v
+        topBar.visibility = v
         bottom.visibility = if (on) VISIBLE else GONE
         // when locked only the lock button row stays (so the user can unlock)
-        for (i in 0 until bottom.childCount) bottom.getChildAt(i).visibility = if (locked && i == 0) GONE else VISIBLE
-        lockBtn.visibility = VISIBLE
+        bottom.getChildAt(0).visibility = if (locked) GONE else VISIBLE
+        val btnRow = bottom.getChildAt(1) as LinearLayout
+        for (i in 0 until btnRow.childCount) { val c = btnRow.getChildAt(i); c.visibility = if (locked && c !== lockBtn) GONE else VISIBLE }
         h.removeCallbacks(hide)
         if (on && !locked) h.postDelayed(hide, 3500)
         if (on && locked) h.postDelayed(hide, 2500)
@@ -229,20 +229,20 @@ class NativeControls(
     // ---------- actions ----------
     private fun togglePlay() {
         val p = player() ?: return
-        if (p.playbackState == Player.STATE_ENDED) { p.seekTo(0); p.playWhenReady = true } else p.playWhenReady = !p.playWhenReady
-        refresh()
+        if (p.playbackState == Player.STATE_ENDED) cb.seekTo(0.0)
+        cb.toggle()
+        // show the new icon straight away; the 250 ms refresh keeps it right afterwards
+        playBtn.setImageResource(if (p.playWhenReady && p.playbackState != Player.STATE_ENDED) R.drawable.nc_play else R.drawable.nc_pause)
     }
 
     private fun seekBy(ms: Long) {
-        val p = player() ?: return
-        val d = if (p.duration == C.TIME_UNSET) Long.MAX_VALUE else p.duration
-        p.seekTo((p.currentPosition + ms).coerceIn(0, d))
+        cb.seekBy(ms / 1000.0)
         flash(if (ms > 0) "+${ms / 1000}s" else "${ms / 1000}s")
     }
 
     private fun cycleSpeed() {
         speedIdx = (speedIdx + 1) % speeds.size
-        player()?.playbackParameters = androidx.media3.common.PlaybackParameters(speeds[speedIdx])
+        cb.rate(speeds[speedIdx])
         speedBtn.text = (if (speeds[speedIdx] % 1f == 0f) speeds[speedIdx].toInt().toString() else speeds[speedIdx].toString()) + "x"
         poke()
     }
@@ -320,10 +320,10 @@ class NativeControls(
                     true
                 }
                 MotionEvent.ACTION_UP -> {
-                    if (mode == 1) { player()?.seekTo(target); h.removeCallbacks(hideToast); h.postDelayed(hideToast, 500) }
+                    if (mode == 1) { cb.seekTo(target / 1000.0); h.removeCallbacks(hideToast); h.postDelayed(hideToast, 500) }
                     else if (mode == 0 && abs(e.x - downX) < slop * 2 && abs(e.y - downY) < slop * 2) {
                         val now = System.currentTimeMillis()
-                        if (!locked && now - lastTapT < 280 && abs(e.x - lastTapX) < dp(80)) {
+                        if (!locked && now - lastTapT < 350 && abs(e.x - lastTapX) < dp(80)) {
                             pendingTap?.let { h.removeCallbacks(it) }
                             seekBy(if (e.x < view.width / 2f) -10_000 else 10_000)
                             lastTapT = 0
@@ -331,7 +331,7 @@ class NativeControls(
                             lastTapT = now; lastTapX = e.x
                             val r = Runnable { setShown(!shown) }
                             pendingTap = r
-                            h.postDelayed(r, 280)
+                            h.postDelayed(r, 350)
                         }
                     }
                     mode = 0

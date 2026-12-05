@@ -37,13 +37,19 @@ class ScreenHost(
         container.removeAllViews()
         container.addView(s.view(), FrameLayout.LayoutParams(-1, -1))
         container.visibility = View.VISIBLE
+        container.post {
+            container.translationX = container.width.toFloat()
+            container.animate().translationX(0f).setDuration(260).setInterpolator(android.view.animation.DecelerateInterpolator(1.6f)).start()
+        }
         return true
     }
 
     fun close() {
+        if (current == null) return
         current?.onClose()
         current = null
-        container.removeAllViews()
-        container.visibility = View.GONE
+        container.animate().translationX(container.width.toFloat()).setDuration(200)
+            .setInterpolator(android.view.animation.AccelerateInterpolator(1.4f))
+            .withEndAction { if (current == null) { container.removeAllViews(); container.visibility = View.GONE; container.translationX = 0f } }.start()
     }
 }

@@ -4,6 +4,17 @@ Every version and what is new in it. Newest first.
 
 **Version names:** `2.10.38` is a stable release. `2.10.38-beta.1`, `2.10.38-alpha.1` and `2.10.38-experiment.1` are early builds. They are published on GitHub as pre-releases and the app only offers them if you pick that channel in Settings > App info > Updates.
 
+## 2.25.13 (app)
+- Player buttons (previous, -10s, play/pause, +10s, next) moved below the seekbar; the centre of the picture is clear.
+- Play, pause, seek and speed from the native controls now go through the page's player, so the pause screen and history stay in step.
+- Double tap -10s/+10s is a bit more forgiving (350 ms).
+- Player settings menu has no background panel.
+
+## 2.25.12 (app)
+- Pages slide in from the side (right = forward, left = back); native settings pages slide in and out.
+- The pause screen (title, episode, stats) shows again in fullscreen.
+- The screen no longer rotates outside the fullscreen player (stays upright); only fullscreen rotates.
+
 ## 2.25.11 (app)
 - Smoother video: the player now runs on its own higher-priority thread, so frames are less often late when the screen or other work is busy.
 

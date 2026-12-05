@@ -6,6 +6,11 @@ window.astraNc = {
   next() { const b = document.getElementById('btnNextEp'); if (b) b.click(); },
   back() { try { if (typeof toggleFullscreen === 'function') toggleFullscreen(); } catch (e) {} },
   menu() { const b = document.getElementById('settingsBtn'); if (b) b.click(); },
+  // play / seek go through the web player so its state (pause screen, history, subtitles) stays in step
+  toggle() { const v = document.getElementById('videoElement'); if (!v) return; if (v.paused) v.play(); else v.pause(); },
+  seekBy(sec) { const v = document.getElementById('videoElement'); if (!v) return; const d = isFinite(v.duration) ? v.duration : 1e9; v.currentTime = Math.max(0, Math.min(d, v.currentTime + sec)); },
+  seekTo(sec) { const v = document.getElementById('videoElement'); if (v) v.currentTime = Math.max(0, sec); },
+  rate(r) { const v = document.getElementById('videoElement'); if (v) v.playbackRate = r; },
   title() { const t = document.getElementById('playerCurrentTitle'); return t ? t.textContent.trim() : ''; }
 };
 (function () {

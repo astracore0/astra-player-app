@@ -101,6 +101,7 @@ class MainActivity : Activity() {
             lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
             window.attributes = lp
         }
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT   // upright everywhere except the fullscreen player
         rootView = FrameLayout(this)
         rootView.setBackgroundColor(Color.BLACK)
         // Plain SurfaceView by default (like MX Player: frames go straight to the screen, lightest on weak phones).
@@ -117,6 +118,10 @@ class MainActivity : Activity() {
             override fun prev() = js("window.astraNc&&astraNc.prev()")
             override fun next() = js("window.astraNc&&astraNc.next()")
             override fun back() = js("window.astraNc&&astraNc.back()")
+            override fun toggle() = js("window.astraNc&&astraNc.toggle()")
+            override fun seekBy(sec: Double) = js("window.astraNc&&astraNc.seekBy($sec)")
+            override fun seekTo(sec: Double) = js("window.astraNc&&astraNc.seekTo($sec)")
+            override fun rate(r: Float) = js("window.astraNc&&astraNc.rate($r)")
             override fun menu() { nc.suspend(); js("window.astraNc&&astraNc.menu()") }
             override fun fit(zoom: Boolean) { playerView.resizeMode = if (zoom) AspectRatioFrameLayout.RESIZE_MODE_ZOOM else AspectRatioFrameLayout.RESIZE_MODE_FIT }
             override fun title(done: (String) -> Unit) { ui.post { web.evaluateJavascript("(window.astraNc?astraNc.title():'')") { r -> done(try { org.json.JSONTokener(r ?: "\"\"").nextValue().toString() } catch (e: Exception) { "" }) } } }
@@ -742,8 +747,9 @@ class MainActivity : Activity() {
         }
         @JavascriptInterface fun orientation(mode: String) {
             ui.post {
+                // Only the fullscreen player may rotate; everywhere else the screen stays upright.
                 requestedOrientation = if (mode == "landscape") ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-                else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+                else if (fsLock) ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
             }
         }
         @JavascriptInterface fun fit(zoom: Boolean) {
@@ -752,6 +758,8 @@ class MainActivity : Activity() {
         @JavascriptInterface fun playerFs(on: Boolean) {
             fsLock = on
             ui.post {
+                requestedOrientation = if (!on) ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+                    else if (requestedOrientation == ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE) requestedOrientation else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
                 hideBars(); placeVideo(); playerView.invalidateOutline()
                 web.evaluateJavascript("document.documentElement.classList.toggle('astra-nc',$on)", null)
                 if (on) nc.open() else nc.close()

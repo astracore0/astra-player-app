@@ -464,5 +464,26 @@ html.astra-native .ps-sheet, html.astra-native .settings-modal { background-colo
 html.astra-nc #touchZonesContainer,
 html.astra-nc #topOverlay,
 html.astra-nc #bottomOverlay,
-html.astra-nc #manualCenterPlay,
-html.astra-nc #pausedInfoLayer { display: none !important; }
+html.astra-nc #manualCenterPlay { display: none !important; }
+/* the pause screen (title, episode, stats) stays visible in fullscreen; touches go to the native controls */
+html.astra-nc #pausedInfoLayer { pointer-events: none; }
+
+/* Page change: the new page slides in from the side it belongs to (right = further along the tab bar, left = back). */
+@keyframes pageInR { from { opacity: 0; transform: translate3d(36px,0,0); } to { opacity: 1; transform: none; } }
+@keyframes pageInL { from { opacity: 0; transform: translate3d(-36px,0,0); } to { opacity: 1; transform: none; } }
+.page-view.active[data-dir="r"] { animation: pageInR .3s cubic-bezier(.22,.9,.3,1) both; will-change: transform, opacity; }
+.page-view.active[data-dir="l"] { animation: pageInL .3s cubic-bezier(.22,.9,.3,1) both; will-change: transform, opacity; }
+html.lite .page-view.active[data-dir] { animation: none; }
+@media (prefers-reduced-motion: reduce) { .page-view.active[data-dir] { animation: none; } }
+
+/* Player settings menu: no panel background at all (the cards inside keep their own look) */
+html body .player-wrapper .settings-modal,
+html body .settings-modal,
+html.astra-native .settings-modal,
+html.astra-native .ps-sheet,
+html body .settings-modal .modal-tabs {
+  background: transparent !important; background-color: transparent !important;
+  box-shadow: none !important; border-color: transparent !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+.panel-scrim, .panel-scrim.show { background: transparent !important; }
